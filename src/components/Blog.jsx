@@ -25,9 +25,9 @@ const Blog = () => {
             <div
               className="glass-v2 p-4 p-md-5 rounded-5 position-relative overflow-hidden"
               style={{
-                border: "1px solid rgba(56, 189, 248, 0.28)",
-                background: "linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(2, 6, 23, 0.95) 100%)",
-                boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 45px rgba(56, 189, 248, 0.12)"
+                border: "1px solid rgba(16, 185, 129, 0.3)",
+                background: "linear-gradient(135deg, rgba(17, 24, 39, 0.88) 0%, rgba(9, 13, 22, 0.96) 100%)",
+                boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 45px rgba(16, 185, 129, 0.14)"
               }}
             >
               {/* Radial Glowing Backdrop Aura */}
@@ -36,7 +36,7 @@ const Blog = () => {
                 style={{
                   width: "360px",
                   height: "360px",
-                  background: "radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(168, 85, 247, 0.12) 40%, transparent 70%)",
+                  background: "radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(245, 158, 11, 0.12) 45%, transparent 70%)",
                   filter: "blur(50px)",
                   pointerEvents: "none"
                 }}
@@ -53,9 +53,9 @@ const Blog = () => {
                   <span
                     className="badge rounded-pill px-3 py-2 text-uppercase fw-bold"
                     style={{
-                      background: "rgba(56, 189, 248, 0.12)",
-                      color: "#38bdf8",
-                      border: "1px solid rgba(56, 189, 248, 0.35)",
+                      background: "rgba(245, 158, 11, 0.14)",
+                      color: "#FBBF24",
+                      border: "1px solid rgba(245, 158, 11, 0.4)",
                       fontSize: "0.78rem",
                       letterSpacing: "1.5px"
                     }}
@@ -96,7 +96,7 @@ const Blog = () => {
                   <Link
                     to="/projects"
                     className="btn glass-v2 text-white px-4 py-3 fw-bold"
-                    style={{ border: "1px solid rgba(255, 255, 255, 0.18)" }}
+                    style={{ border: "1px solid rgba(16, 185, 129, 0.35)" }}
                   >
                     Explore Projects <i className="bi bi-arrow-right ms-2"></i>
                   </Link>
@@ -112,9 +112,9 @@ const Blog = () => {
           width: 90px;
           height: 90px;
           border-radius: 50%;
-          background: rgba(15, 23, 42, 0.9);
-          border: 1px solid rgba(56, 189, 248, 0.3);
-          box-shadow: 0 0 35px rgba(56, 189, 248, 0.25);
+          background: rgba(9, 13, 22, 0.92);
+          border: 1px solid rgba(16, 185, 129, 0.38);
+          box-shadow: 0 0 35px rgba(16, 185, 129, 0.25), 0 0 20px rgba(245, 158, 11, 0.15);
           animation: floatIcon 3.5s ease-in-out infinite;
         }
         @keyframes floatIcon {

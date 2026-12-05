@@ -387,10 +387,11 @@ const generateClientResponse = (query, chatHistory = []) => {
     );
   }
 
-  // 8b. SHOPWARE PLUGINS OVERVIEW
+  // 8b. SHOPWARE PLUGINS & SERVICES OVERVIEW
   if (/shopware|plugin|plugins/.test(q)) {
     return (
-      "Deepak is an official **Shopware 6 Certified Developer** and has built numerous Shopware 6 & 5 plugins and customizations:\n\n" +
+      "Deepak is an official **Shopware 6 Certified Developer (100% Mastery)** offering end-to-end Shopware development services and custom plugins:\n\n" +
+      "• **Shopware 6 Core Services (100%):** Custom Plugin & Theme Development, Store Migration (Shopware 5 or WooCommerce to Shopware 6), Version Updates & Compatibility Testing, and Ongoing Maintenance, Performance & Security Support.\n" +
       "• **Customer Discount Request (SW6):** Custom bulk price/quantity discount proposals with merchant backend approval and login notifications.\n" +
       "• **Customer Membership Offer (SW6):** Silver, Gold & Platinum loyalty tiers with auto plan upgrades, cart discounts, and manual admin freeze locks.\n" +
       "• **Ticket System (SW6):** Floating storefront Ticket launcher, live event inventory & venue cards, checkout integration, and unique order Ticket IDs.\n" +
@@ -443,6 +444,7 @@ const generateClientResponse = (query, chatHistory = []) => {
   if (/skill|tech stack|technology|technologies|framework|node|react|typescript|backend|frontend|python|php|database|mysql|mongodb|docker/.test(q)) {
     return (
       `Deepak is a Senior Full Stack Developer with **${exp.decimal}** (${exp.full}) of professional experience:\n\n` +
+      "• **Shopware 6 Development (Certified — All 100%):** Custom Plugin & Theme Development (100%), Store Migration SW5/WooCommerce to SW6 (100%), Version Updates & Compatibility (100%), Maintenance, Performance & Support (100%)\n" +
       "• **Modern Stack & Frameworks:** Node.js with TypeScript (90%), React (Vite) with TypeScript (80%), Express.js (90%), Embedded JavaScript (EJS) (75%)\n" +
       "• **Data & Infrastructure:** MySQL & Relational Databases (90%), MongoDB (NoSQL) (70%), Docker & Containerization (75%), Linux (Ubuntu) & Git (70%)\n" +
       "• **Backend & Ecosystems:** PHP (Symfony/Laravel) (90%), Python & FastAPI (70%), API & System Integration (95%), E-commerce Architecture (92%)\n" +

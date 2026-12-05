@@ -87,9 +87,9 @@ const Navbar = () => {
       id="header" 
       className={`header ${isScrolled ? 'scrolled' : ''} ${isMobileNavVisible ? "mobile-active" : ""}`}
       style={{
-        background: isScrolled ? 'rgba(15, 23, 42, 0.8)' : 'rgba(15, 23, 42, 0.4)',
+        background: isScrolled ? 'rgba(9, 13, 22, 0.88)' : 'rgba(9, 13, 22, 0.55)',
         backdropFilter: 'blur(20px)',
-        border: '1px solid rgba(255, 255, 255, 0.1)',
+        border: '1px solid rgba(16, 185, 129, 0.22)',
       }}
     >
       <div className="logo d-flex align-items-center">
@@ -167,11 +167,13 @@ const Navbar = () => {
           font-weight: 600;
           font-size: 0.95rem;
           padding: 10px 20px !important;
+          border-radius: 20px;
           transition: var(--transition-smooth);
         }
         .nav-link:hover, .nav-link.active {
-          color: #fff !important;
-          text-shadow: 0 0 15px rgba(59,130,246,0.5);
+          color: #F8FAFC !important;
+          background: rgba(16, 185, 129, 0.16);
+          text-shadow: 0 0 15px rgba(16, 185, 129, 0.45);
         }
         @media (max-width: 991px) {
           .navmenu {
@@ -179,9 +181,9 @@ const Navbar = () => {
             top: 100px;
             right: 5%;
             left: 5%;
-            background: rgba(15, 23, 42, 0.95);
+            background: rgba(9, 13, 22, 0.96);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
             border-radius: 24px;
             padding: 20px;
             display: none;

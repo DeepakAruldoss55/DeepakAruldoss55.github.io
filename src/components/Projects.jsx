@@ -258,17 +258,17 @@ const Projects = () => {
           className="glass-v2 p-4 p-lg-5 mb-5 rounded-5 position-relative overflow-hidden"
           data-aos="fade-up"
           style={{
-            border: "1px solid rgba(59, 130, 246, 0.4)",
-            background: "radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.2), rgba(15, 23, 42, 0.85) 65%)"
+            border: "1px solid rgba(16, 185, 129, 0.38)",
+            background: "radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.18), rgba(245, 158, 11, 0.1) 42%, rgba(9, 13, 22, 0.9) 75%)"
           }}
         >
           <div className="row align-items-center g-4">
             <div className="col-lg-7">
               <div className="d-flex flex-wrap gap-2 mb-3">
-                <span className="badge rounded-pill px-3 py-2 text-info" style={{ background: "rgba(34, 211, 238, 0.12)", border: "1px solid rgba(34, 211, 238, 0.35)" }}>
+                <span className="badge rounded-pill px-3 py-2" style={{ background: "rgba(16, 185, 129, 0.15)", color: "#34D399", border: "1px solid rgba(16, 185, 129, 0.4)" }}>
                   <i className="bi bi-stars me-1"></i> Featured Flagship Showcase
                 </span>
-                <span className="badge rounded-pill px-3 py-2 text-white" style={{ background: "rgba(59, 130, 246, 0.2)", border: "1px solid rgba(59, 130, 246, 0.4)" }}>
+                <span className="badge rounded-pill px-3 py-2" style={{ background: "rgba(245, 158, 11, 0.15)", color: "#FBBF24", border: "1px solid rgba(245, 158, 11, 0.4)" }}>
                   React 18 • Node.js • FastAPI • ChromaDB
                 </span>
               </div>
@@ -292,26 +292,26 @@ const Projects = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn glass-v2 text-white px-4 py-3 rounded-4 fw-bold d-inline-flex align-items-center gap-2"
-                  style={{ border: "1px solid rgba(168, 85, 247, 0.45)", background: "rgba(168, 85, 247, 0.15)" }}
+                  style={{ border: "1px solid rgba(245, 158, 11, 0.45)", background: "rgba(245, 158, 11, 0.14)" }}
                 >
-                  <i className="bi bi-gear-wide-connected fs-5 text-primary"></i> Live Admin Panel <i className="bi bi-box-arrow-up-right ms-1" style={{ fontSize: "0.75rem" }}></i>
+                  <i className="bi bi-gear-wide-connected fs-5 text-warning"></i> Live Admin Panel <i className="bi bi-box-arrow-up-right ms-1" style={{ fontSize: "0.75rem" }}></i>
                 </a>
-                <Link to="/deep-shop" className="btn glass-v2 text-white px-4 py-3 rounded-4 fw-bold d-inline-flex align-items-center gap-2" style={{ border: "1px solid rgba(34, 211, 238, 0.45)", background: "rgba(34, 211, 238, 0.12)" }}>
-                  <i className="bi bi-play-circle-fill fs-5 text-info"></i> Video Walkthrough
+                <Link to="/deep-shop" className="btn glass-v2 text-white px-4 py-3 rounded-4 fw-bold d-inline-flex align-items-center gap-2" style={{ border: "1px solid rgba(16, 185, 129, 0.45)", background: "rgba(16, 185, 129, 0.14)" }}>
+                  <i className="bi bi-play-circle-fill fs-5 text-primary"></i> Video Walkthrough
                 </Link>
                 <a
                   href="https://github.com/DeepakAruldoss55/eshop-ai"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn glass-v2 text-white px-4 py-3 rounded-4 fw-bold d-inline-flex align-items-center gap-2"
-                  style={{ border: "1px solid rgba(255,255,255,0.2)", background: "rgba(255,255,255,0.05)" }}
+                  style={{ border: "1px solid rgba(255, 255, 255, 0.18)", background: "rgba(255, 255, 255, 0.05)" }}
                 >
                   <i className="bi bi-github fs-5"></i> GitHub Repo
                 </a>
               </div>
             </div>
             <div className="col-lg-5">
-              <Link to="/deep-shop" className="d-block text-decoration-none position-relative rounded-4 overflow-hidden" style={{ border: "1px solid rgba(255,255,255,0.15)" }}>
+              <Link to="/deep-shop" className="d-block text-decoration-none position-relative rounded-4 overflow-hidden" style={{ border: "1px solid rgba(16, 185, 129, 0.3)" }}>
                 <img
                   src={`${process.env.PUBLIC_URL}/static/media/deep-shop/ai-analytics-dashboard.jpg`}
                   alt="DeepShop AI Analytics & ERP Suite"
@@ -323,11 +323,11 @@ const Projects = () => {
                   style={{
                     width: "64px",
                     height: "64px",
-                    background: "rgba(59, 130, 246, 0.9)",
-                    boxShadow: "0 0 30px rgba(59, 130, 246, 0.8)"
+                    background: "linear-gradient(135deg, #10B981, #F59E0B)",
+                    boxShadow: "0 0 30px rgba(16, 185, 129, 0.7)"
                   }}
                 >
-                  <i className="bi bi-play-fill text-white fs-2 ms-1"></i>
+                  <i className="bi bi-play-fill fs-2 ms-1" style={{ color: "#090D16" }}></i>
                 </div>
               </Link>
             </div>
@@ -337,12 +337,12 @@ const Projects = () => {
         <div className="row g-4">
           {projects.map((project, index) => (
             <div key={index} className="col-lg-6 col-xl-4">
-              <div className="project-card glass-v2 h-100 p-5 d-flex flex-column" data-aos="zoom-in-up" data-aos-delay={index * 150} style={{ border: '1px solid rgba(255,255,255,0.1)' }}>
+              <div className="project-card glass-v2 h-100 p-5 d-flex flex-column" data-aos="zoom-in-up" data-aos-delay={index * 150} style={{ border: '1px solid rgba(16, 185, 129, 0.16)' }}>
                 <div className="info-badges d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
-                  <span className="badge glass-v2 text-primary px-3 py-2" style={{ border: '1px solid rgba(59,130,246,0.3)', background: 'rgba(59,130,246,0.1)' }}>
+                  <span className="badge px-3 py-2" style={{ border: '1px solid rgba(16, 185, 129, 0.35)', background: 'rgba(16, 185, 129, 0.12)', color: '#34D399' }}>
                     {project.platform}
                   </span>
-                  <span className="text-primary small fw-bold" style={{ whiteSpace: 'nowrap' }}>#{project.domain}</span>
+                  <span className="small fw-bold" style={{ whiteSpace: 'nowrap', color: '#FBBF24' }}>#{project.domain}</span>
                 </div>
 
                 <h3 className="text-white mb-3 fw-bold" style={{ fontSize: '1.4rem' }}>{project.title}</h3>

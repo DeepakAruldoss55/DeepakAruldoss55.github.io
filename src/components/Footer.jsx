@@ -7,7 +7,7 @@ const Footer = () => {
     return (
         <footer id="footer" className="footer section py-5 mt-5">
             <div className="container">
-                <div className="glass-v2 p-4 p-md-5 mb-0" style={{ borderRadius: '40px', border: '1px solid rgba(255,255,255,0.1)' }}>
+                <div className="glass-v2 p-4 p-md-5 mb-0" style={{ borderRadius: '40px', border: '1px solid rgba(16, 185, 129, 0.18)' }}>
                     <div className="row g-4 g-lg-5">
                         {/* Brand Column */}
                         <div className="col-lg-4 text-center text-lg-start">
@@ -50,7 +50,7 @@ const Footer = () => {
                                     <i className="bi bi-envelope text-primary me-2"></i>adeepakplm55@gmail.com
                                 </a>
                                 <a href="tel:+916383331367" className="text-white-50 text-decoration-none hover-primary transition-smooth small">
-                                    <i className="bi bi-telephone text-primary me-2"></i>+91 6383331367
+                                    <i className="bi bi-telephone text-warning me-2"></i>+91 6383331367
                                 </a>
                             </div>
                             <p className="text-white-50 small mb-0">Professional Software Architecture</p>
@@ -65,7 +65,7 @@ const Footer = () => {
             
             <style>{`
                 .hover-primary:hover {
-                    color: var(--primary) !important;
+                    color: #34D399 !important;
                     transform: translateX(5px);
                 }
                 @media (max-width: 991px) {

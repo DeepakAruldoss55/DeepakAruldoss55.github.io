@@ -30,6 +30,16 @@ const skillData = [
     ]
   },
   {
+    category: "Shopware 6 Development",
+    badge: "Certified",
+    skills: [
+      { name: "Custom Plugin & Theme Dev", level: 100 },
+      { name: "Migration (SW5 / Woo to SW6)", level: 100 },
+      { name: "Version Updates & Testing", level: 100 },
+      { name: "Maintenance & Support", level: 100 },
+    ]
+  },
+  {
     category: "AI & Generative Tech",
     skills: [
       { name: "Generative AI", level: 50 },
@@ -64,34 +74,94 @@ const Skills = () => {
         <p className="section-subtitle">A high-performance stack optimized for scalability, security, and enterprise efficiency.</p>
       </div>
 
-      <div className="container" style={{ maxWidth: '1400px', width: '92%' }}>
-        <div className="row g-4">
+      <div className="container-fluid px-3 px-xl-4" style={{ maxWidth: '1560px', width: '96%' }}>
+        <div className="skills-single-row-grid">
           {skillData.map((group, idx) => (
-            <div key={idx} className="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay={idx * 150}>
-              <div className="skill-group glass-v2 card-v2 p-4 h-100" style={{ border: '1px solid rgba(255,255,255,0.1)' }}>
-                <h4 className="mb-3 text-gradient" style={{ fontSize: '1.3rem', minHeight: '2.8rem' }}>{group.category}</h4>
-                {group.skills.map((skill, sIdx) => (
-                  <div key={sIdx} className="skill-item mb-3" data-aos="fade-left" data-aos-delay={idx * 200 + sIdx * 100}>
-                    <div className="skill-header d-flex justify-content-between align-items-center mb-2 gap-2">
-                      <span className="fw-bold text-white text-uppercase" style={{ fontSize: '0.78rem', letterSpacing: '0.8px' }}>{skill.name}</span>
-                      <span className="text-primary fw-bold flex-shrink-0" style={{ fontSize: '0.85rem', textShadow: '0 0 10px rgba(59,130,246,0.3)' }}>{skill.level}%</span>
+            <div key={idx} data-aos="fade-up" data-aos-delay={idx * 100}>
+              <div
+                className="skill-group glass-v2 h-100 d-flex flex-column justify-content-between"
+                style={{
+                  padding: '24px 20px',
+                  borderRadius: '28px',
+                  border: group.badge
+                    ? '1px solid rgba(245, 158, 11, 0.42)'
+                    : '1px solid rgba(16, 185, 129, 0.18)'
+                }}
+              >
+                <div className="d-flex align-items-start justify-content-between gap-2 mb-3" style={{ minHeight: '3.1rem' }}>
+                  <h4 className="mb-0 text-gradient" style={{ fontSize: '1.15rem', lineHeight: 1.25 }}>{group.category}</h4>
+                  {group.badge && (
+                    <span
+                      className="badge rounded-pill px-2 py-1 flex-shrink-0 mt-1"
+                      style={{
+                        background: 'rgba(245, 158, 11, 0.16)',
+                        color: '#FBBF24',
+                        border: '1px solid rgba(245, 158, 11, 0.45)',
+                        fontSize: '0.6rem',
+                        letterSpacing: '0.6px'
+                      }}
+                    >
+                      <i className="bi bi-patch-check-fill me-1"></i>{group.badge}
+                    </span>
+                  )}
+                </div>
+
+                <div className="d-flex flex-column gap-3">
+                  {group.skills.map((skill, sIdx) => (
+                    <div key={sIdx} className="skill-item" data-aos="fade-left" data-aos-delay={idx * 120 + sIdx * 70}>
+                      <div className="skill-header d-flex justify-content-between align-items-end mb-2 gap-2" style={{ minHeight: '2rem' }}>
+                        <span className="fw-bold text-white text-uppercase" style={{ fontSize: '0.72rem', letterSpacing: '0.5px', lineHeight: 1.3 }}>
+                          {skill.name}
+                        </span>
+                        <span
+                          className="fw-bold flex-shrink-0"
+                          style={{
+                            fontSize: '0.8rem',
+                            color: skill.level === 100 ? '#34D399' : '#FBBF24',
+                            textShadow: skill.level === 100
+                              ? '0 0 10px rgba(16, 185, 129, 0.4)'
+                              : '0 0 10px rgba(245, 158, 11, 0.3)'
+                          }}
+                        >
+                          {skill.level}%
+                        </span>
+                      </div>
+                      <div className="progress-container" style={{ height: '10px' }}>
+                        <div
+                          className="progress-bar"
+                          style={{
+                            width: isVisible ? `${skill.level}%` : '0%',
+                            transition: 'width 2s cubic-bezier(0.25, 1, 0.5, 1)'
+                          }}
+                        ></div>
+                      </div>
                     </div>
-                    <div className="progress-container">
-                      <div
-                        className="progress-bar"
-                        style={{
-                          width: isVisible ? `${skill.level}%` : '0%',
-                          transition: 'width 2s cubic-bezier(0.25, 1, 0.5, 1)'
-                        }}
-                      ></div>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
           ))}
         </div>
       </div>
+
+      <style>{`
+        .skills-single-row-grid {
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 18px;
+          align-items: stretch;
+        }
+        @media (max-width: 1199px) {
+          .skills-single-row-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+        }
+        @media (max-width: 767px) {
+          .skills-single-row-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
     </section>
   );
 };

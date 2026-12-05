@@ -11,7 +11,7 @@ const certifications = [
     date: "November 2026",
     badge: "AI & ML • 95% SCORE",
     score: "95%",
-    accent: "#38bdf8",
+    accent: "#10B981",
     description:
       "Graduated with an outstanding 95% score in the Uptor (LMES) AI & ML Certification. Mastered Data Science & ML (Pandas, NumPy, Scikit-learn, Seaborn), Deep Learning (PyTorch, Transformers), Generative AI & LLMs (OpenAI, Prompt Engineering), and Advanced AI (Vector Databases, RAG, Fine-tuning, QLoRA, Agent Systems).",
     image: "/static/media/img/Certificate/Artificial_Intelligence_And_Machine_Learning.jpg",
@@ -23,7 +23,7 @@ const certifications = [
     issuer: "Shopware AG",
     date: "May 2023",
     badge: "CERTIFIED",
-    accent: "#3b82f6",
+    accent: "#F59E0B",
     description:
       "Successfully mastered Shopware 6 development, covering core architecture, plugin systems, template engines, and event-driven logic. Validated expertise through a rigorous technical examination.",
     image: "/static/media/img/Certificate/Deepak_Aruldoss_shopware.webp",
@@ -35,7 +35,7 @@ const certifications = [
     issuer: "CIICP",
     date: "March 2015",
     badge: "FOUNDATION",
-    accent: "#22d3ee",
+    accent: "#34D399",
     description:
       "CIICP Certification in Computer Hardware, Servicing, and Networking. A foundational validation of expertise in hardware architecture and network infrastructure management.",
     image: "/static/media/img/Certificate/deepak_aruldoss_ciicp.webp",
@@ -47,7 +47,7 @@ const certifications = [
     issuer: "BrandCrock India Pvt Ltd",
     date: "January 2025",
     badge: "AWARD WINNER",
-    accent: "#a855f7",
+    accent: "#FBBF24",
     description:
       "Honored for exceptional technical excellence and architectural contributions. Specifically recognized for engineering highly scalable Node.js & TypeScript backends and optimizing production workflows.",
     image: "/static/media/img/Certificate/Deepak_Aruldoss_sport_award.webp",
@@ -98,7 +98,7 @@ const Certification = () => {
       <div className="container" data-aos="fade-up" data-aos-delay="150">
         <div
           className="glass-v2 rounded-5 p-3 p-md-4 p-lg-5"
-          style={{ border: "1px solid rgba(255, 255, 255, 0.12)" }}
+          style={{ border: "1px solid rgba(16, 185, 129, 0.2)" }}
         >
           <div className="row g-4 g-lg-5 align-items-stretch">
             {/* Left: Complete Credential Index (All 4 Always Visible) */}
@@ -134,7 +134,7 @@ const Certification = () => {
                           className="font-monospace fw-bold mt-1 flex-shrink-0"
                           style={{
                             fontSize: "0.85rem",
-                            color: isActive ? cert.accent : "#64748b"
+                            color: isActive ? cert.accent : "#64748B"
                           }}
                         >
                           0{index + 1}
@@ -146,7 +146,7 @@ const Certification = () => {
                               style={{
                                 fontSize: "0.68rem",
                                 letterSpacing: "1px",
-                                color: isActive ? cert.accent : "#94a3b8"
+                                color: isActive ? cert.accent : "#94A3B8"
                               }}
                             >
                               {cert.badge}
@@ -160,7 +160,7 @@ const Certification = () => {
                             style={{
                               fontSize: "1.05rem",
                               lineHeight: 1.3,
-                              color: isActive ? "#ffffff" : "#cbd5e1"
+                              color: isActive ? "#FFFFFF" : "#CBD5E1"
                             }}
                           >
                             {cert.title}
@@ -173,7 +173,7 @@ const Certification = () => {
                           className={`bi bi-arrow-right mt-1 flex-shrink-0 ${
                             isActive ? "opacity-100" : "opacity-25"
                           }`}
-                          style={{ color: isActive ? cert.accent : "#94a3b8" }}
+                          style={{ color: isActive ? cert.accent : "#94A3B8" }}
                         />
                       </div>
                     </button>
@@ -187,8 +187,8 @@ const Certification = () => {
               <div
                 className="h-100 d-flex flex-column justify-content-between rounded-4 p-3 p-md-4 position-relative overflow-hidden"
                 style={{
-                  background: "rgba(2, 6, 23, 0.55)",
-                  border: `1px solid ${activeCert.accent}40`
+                  background: "rgba(9, 13, 22, 0.65)",
+                  border: `1px solid ${activeCert.accent}44`
                 }}
               >
                 <div
@@ -205,7 +205,7 @@ const Certification = () => {
                   aria-label={`Inspect ${activeCert.title}`}
                   style={{
                     minHeight: "260px",
-                    background: "rgba(15, 23, 42, 0.75)",
+                    background: "rgba(17, 24, 39, 0.78)",
                     border: "1px solid rgba(255, 255, 255, 0.08)",
                     cursor: "zoom-in"
                   }}
@@ -239,13 +239,13 @@ const Certification = () => {
                       bottom: "12px",
                       right: "12px",
                       zIndex: 2,
-                      background: "rgba(15, 23, 42, 0.88)",
-                      border: "1px solid rgba(255, 255, 255, 0.16)",
-                      color: "#e2e8f0",
+                      background: "rgba(9, 13, 22, 0.9)",
+                      border: "1px solid rgba(16, 185, 129, 0.35)",
+                      color: "#E2E8F0",
                       fontSize: "0.72rem"
                     }}
                   >
-                    <i className="bi bi-arrows-fullscreen me-1"></i> Full View
+                    <i className="bi bi-arrows-fullscreen me-1 text-primary"></i> Full View
                   </span>
                 </div>
 
@@ -259,9 +259,9 @@ const Certification = () => {
                         <span
                           className="badge rounded-pill px-3 py-2 fw-bold"
                           style={{
-                            background: "rgba(34, 197, 94, 0.16)",
-                            color: "#4ade80",
-                            border: "1px solid rgba(34, 197, 94, 0.4)",
+                            background: "rgba(245, 158, 11, 0.16)",
+                            color: "#FBBF24",
+                            border: "1px solid rgba(245, 158, 11, 0.45)",
                             fontSize: "0.75rem"
                           }}
                         >
@@ -318,9 +318,9 @@ const Certification = () => {
                     <span
                       className="badge px-2 py-1"
                       style={{
-                        background: "rgba(56, 189, 248, 0.15)",
-                        color: "#38bdf8",
-                        border: "1px solid rgba(56, 189, 248, 0.3)",
+                        background: "rgba(16, 185, 129, 0.16)",
+                        color: "#34D399",
+                        border: "1px solid rgba(16, 185, 129, 0.38)",
                         fontSize: "0.72rem"
                       }}
                     >
@@ -330,9 +330,9 @@ const Certification = () => {
                       <span
                         className="badge px-2 py-1 fw-bold"
                         style={{
-                          background: "rgba(34, 197, 94, 0.2)",
-                          color: "#4ade80",
-                          border: "1px solid rgba(34, 197, 94, 0.4)",
+                          background: "rgba(245, 158, 11, 0.2)",
+                          color: "#FBBF24",
+                          border: "1px solid rgba(245, 158, 11, 0.45)",
                           fontSize: "0.72rem"
                         }}
                       >
@@ -377,7 +377,7 @@ const Certification = () => {
           background: rgba(255, 255, 255, 0.04) !important;
         }
         .cert-index-row.is-active {
-          background: rgba(59, 130, 246, 0.08) !important;
+          background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), rgba(245, 158, 11, 0.06)) !important;
         }
         .cert-active-bar {
           position: absolute;
@@ -411,7 +411,7 @@ const Certification = () => {
           align-items: center;
           justify-content: center;
           padding: 24px;
-          background: rgba(2, 6, 23, 0.88);
+          background: rgba(9, 13, 22, 0.88);
           backdrop-filter: blur(16px);
           -webkit-backdrop-filter: blur(16px);
           animation: certOverlayFade 0.2s ease-out;
@@ -422,10 +422,10 @@ const Certification = () => {
           max-height: 90vh;
           display: flex;
           flex-direction: column;
-          background: rgba(15, 23, 42, 0.96);
-          border: 1px solid rgba(56, 189, 248, 0.35);
+          background: rgba(17, 24, 39, 0.96);
+          border: 1px solid rgba(16, 185, 129, 0.4);
           border-radius: 20px;
-          box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 35px rgba(56, 189, 248, 0.15);
+          box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 35px rgba(16, 185, 129, 0.18);
           overflow: hidden;
           animation: certDialogZoom 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -434,8 +434,8 @@ const Certification = () => {
           justify-content: space-between;
           align-items: center;
           padding: 16px 22px;
-          background: rgba(15, 23, 42, 0.85);
-          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+          background: rgba(9, 13, 22, 0.9);
+          border-bottom: 1px solid rgba(16, 185, 129, 0.18);
           flex-shrink: 0;
         }
         .cert-lightbox-close {
@@ -444,7 +444,7 @@ const Certification = () => {
           border-radius: 50%;
           background: rgba(255, 255, 255, 0.08);
           border: 1px solid rgba(255, 255, 255, 0.15);
-          color: #ffffff;
+          color: #FFFFFF;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -453,9 +453,9 @@ const Certification = () => {
           transition: all 0.2s ease;
         }
         .cert-lightbox-close:hover {
-          background: rgba(239, 68, 68, 0.2);
-          border-color: rgba(239, 68, 68, 0.5);
-          color: #ef4444;
+          background: rgba(245, 158, 11, 0.25);
+          border-color: #F59E0B;
+          color: #FBBF24;
           transform: scale(1.05);
         }
         .cert-lightbox-body {
@@ -465,7 +465,7 @@ const Certification = () => {
           align-items: center;
           justify-content: center;
           padding: 18px;
-          background: rgba(2, 6, 23, 0.55);
+          background: rgba(9, 13, 22, 0.65);
           overflow: hidden;
         }
         .cert-lightbox-img {
@@ -475,7 +475,7 @@ const Certification = () => {
           height: auto;
           object-fit: contain;
           border-radius: 10px;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
         }
         @keyframes certOverlayFade {
           from { opacity: 0; }

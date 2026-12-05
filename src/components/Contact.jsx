@@ -65,7 +65,7 @@ const Contact = () => {
             <div className="container" data-aos="fade-up" data-aos-delay="200">
                 <div className="row justify-content-center">
                     <div className="col-lg-10">
-                        <div className="contact-card glass-v2 p-5 p-md-5" style={{ borderRadius: '40px', border: '1px solid rgba(255,255,255,0.1)' }}>
+                        <div className="contact-card glass-v2 p-5 p-md-5" style={{ borderRadius: '40px', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
                             <form onSubmit={handleSubmit}>
                                 <div className="row gy-4">
                                     <div className="col-md-6">
@@ -79,7 +79,7 @@ const Contact = () => {
                                                 required 
                                                 value={formData.name} 
                                                 onChange={handleChange}
-                                                style={{ background: 'rgba(255,255,255,0.08)', borderRadius: '16px' }}
+                                                style={{ background: 'rgba(255,255,255,0.06)', borderRadius: '16px' }}
                                             />
                                             <label htmlFor="nameInput" className="text-muted">Full Name</label>
                                         </div>
@@ -95,7 +95,7 @@ const Contact = () => {
                                                 required 
                                                 value={formData.email} 
                                                 onChange={handleChange}
-                                                style={{ background: 'rgba(255,255,255,0.08)', borderRadius: '16px' }}
+                                                style={{ background: 'rgba(255,255,255,0.06)', borderRadius: '16px' }}
                                             />
                                             <label htmlFor="emailInput" className="text-muted">Email Address</label>
                                         </div>
@@ -111,7 +111,7 @@ const Contact = () => {
                                                 required 
                                                 value={formData.subject} 
                                                 onChange={handleChange}
-                                                style={{ background: 'rgba(255,255,255,0.08)', borderRadius: '16px' }}
+                                                style={{ background: 'rgba(255,255,255,0.06)', borderRadius: '16px' }}
                                             />
                                             <label htmlFor="subjectInput" className="text-muted">Subject</label>
                                         </div>
@@ -123,7 +123,7 @@ const Contact = () => {
                                                 name="message" 
                                                 id="messageInput"
                                                 placeholder="Message" 
-                                                style={{ height: '200px', background: 'rgba(255,255,255,0.08)', borderRadius: '16px' }} 
+                                                style={{ height: '200px', background: 'rgba(255,255,255,0.06)', borderRadius: '16px' }} 
                                                 required 
                                                 value={formData.message} 
                                                 onChange={handleChange}

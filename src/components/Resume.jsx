@@ -32,7 +32,7 @@ const Resume = () => {
                   company: "BrandCrock India Pvt Ltd",
                   location: "Chennai, Tamil Nadu, India",
                   date: "Jan 2023 - Oct 2026 · 3 yrs 10 mos",
-                  color: "var(--primary)",
+                  color: "#10B981",
                   points: [
                     "Designed, developed, and maintained scalable backend services using Node.js and TypeScript for a CRM platform.",
                     "Architected and implemented RESTful APIs to support core CRM features and third-party integrations.",
@@ -41,6 +41,7 @@ const Resume = () => {
                     "Optimized backend performance through code refactoring and query optimization.",
                     "Improved overall code quality and maintainability by enforcing best practices and clean architecture principles.",
                     "Actively participated in backend architecture design and contributed to key technical decision-making.",
+                    "Led the CRM development team, providing technical guidance, conducting code reviews, and mentoring developers.",
                     "Planned and managed development tasks, ensuring on-time delivery and alignment with business requirements.",
                     "Ensured high standards of security, scalability, and performance across the CRM application."
                   ]
@@ -50,7 +51,7 @@ const Resume = () => {
                   company: "Novalnet e-Solutions",
                   location: "Chennai, Tamil Nadu, India",
                   date: "Oct 2021 - Dec 2022 · 1 yr 3 mos",
-                  color: "var(--secondary)",
+                  color: "#F59E0B",
                   points: [
                     "Developed custom e-commerce modules and specialized payment plugins, adhering to global development standards.",
                     "Integrated and configured secure payment solutions (Novalnet), ensuring reliable transaction processing.",
@@ -64,7 +65,7 @@ const Resume = () => {
                   company: "Apple G Web Technology Pvt Ltd",
                   location: "Chennai, Tamil Nadu, India",
                   date: "Jul 2018 - Oct 2021 · 3 yrs 4 mos",
-                  color: "#00d2ff",
+                  color: "linear-gradient(180deg, #10B981, #F59E0B)",
                   points: [
                     "Developed and enhanced client-facing websites, ensuring a seamless user experience.",
                     "Built robust RESTful APIs to support mobile application ecosystems, facilitating efficient data exchange.",
@@ -80,14 +81,14 @@ const Resume = () => {
                       <h4 className="text-white fw-900 mb-1" style={{ fontSize: '1.6rem' }}>{item.title}</h4>
                       <p className="text-gradient fw-bold mb-3">{item.company}</p>
                       <span className="badge-v3 mb-2">{item.date}</span>
-                      <p className="text-white-50 small"><i className="bi bi-geo-alt me-2"></i>{item.location}</p>
+                      <p className="text-white-50 small"><i className="bi bi-geo-alt me-2 text-warning"></i>{item.location}</p>
                     </div>
-                    <div className="col-md-8 border-start-md ps-md-5" style={{ borderColor: 'rgba(255,255,255,0.1) !important' }}>
-                      <ul className="resume-list-v3 list-unstyled">
+                    <div className="col-md-8 border-start-md ps-md-5">
+                      <ul className="resume-list-v3 list-unstyled mb-0">
                         {item.points.map((p, pIdx) => (
-                          <li key={pIdx} className="mb-3 text-white-50 small d-flex align-items-start">
-                            <i className="bi bi-patch-check text-primary me-3 mt-1"></i>
-                            <span>{p}</span>
+                          <li key={pIdx} className="mb-3 text-white-50 small d-flex align-items-start" style={{ lineHeight: 1.65 }}>
+                            <i className="bi bi-patch-check text-primary me-3 mt-1 flex-shrink-0"></i>
+                            <span style={{ color: '#CBD5E1' }}>{p}</span>
                           </li>
                         ))}
                       </ul>
@@ -100,7 +101,7 @@ const Resume = () => {
             {/* Education Section */}
             <div className="resume-section-header mt-5 mb-5" data-aos="fade-up">
               <h3 className="text-white d-flex align-items-center mb-4" style={{ fontSize: '2.2rem' }}>
-                <i className="bi bi-mortarboard text-primary me-3 fs-1"></i> Academic Foundation
+                <i className="bi bi-mortarboard text-warning me-3 fs-1"></i> Academic Foundation
               </h3>
             </div>
 
@@ -114,9 +115,9 @@ const Resume = () => {
                   <div className="education-card-v3 glass-v2 p-4 h-100 text-center">
                     <div className="edu-icon mb-3"><i className="bi bi-book text-primary fs-3"></i></div>
                     <h5 className="text-white fw-bold mb-2">{item.title}</h5>
-                    <p className="text-primary small fw-bold mb-3">{item.date}</p>
-                    <p className="text-white-70 x-small mb-1">{item.desc}</p>
-                    <p className="text-white-50 xx-small"><em>{item.inst}</em></p>
+                    <p className="small fw-bold mb-3" style={{ color: '#FBBF24' }}>{item.date}</p>
+                    <p className="x-small mb-1" style={{ color: '#E2E8F0' }}>{item.desc}</p>
+                    <p className="text-white-50 xx-small mb-0"><em>{item.inst}</em></p>
                   </div>
                 </div>
               ))}
@@ -128,7 +129,7 @@ const Resume = () => {
 
       <style>{`
         .resume-card-v3 {
-          border: 1px solid rgba(255,255,255,0.05);
+          border: 1px solid rgba(16, 185, 129, 0.16);
           border-radius: 30px;
           overflow: hidden;
           transition: all 0.4s ease;
@@ -143,21 +144,21 @@ const Resume = () => {
         .badge-v3 {
           display: inline-block;
           padding: 6px 16px;
-          background: rgba(59,130,246,0.1);
-          border: 1px solid rgba(59,130,246,0.2);
+          background: rgba(16, 185, 129, 0.12);
+          border: 1px solid rgba(16, 185, 129, 0.3);
           border-radius: 12px;
-          color: var(--primary);
+          color: #34D399;
           font-size: 0.8rem;
           font-weight: 700;
         }
         .border-start-md {
-          border-left: 1px solid rgba(255,255,255,0.1);
+          border-left: 1px solid rgba(255, 255, 255, 0.08);
         }
         @media (max-width: 768px) {
-          .border-start-md { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; }
+          .border-start-md { border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 2rem; }
         }
         .education-card-v3 {
-          border: 1px solid rgba(255,255,255,0.05);
+          border: 1px solid rgba(16, 185, 129, 0.16);
           border-radius: 24px;
         }
         .xx-small { font-size: 0.75rem; }

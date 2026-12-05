@@ -149,27 +149,27 @@ const SCREENSHOT_GALLERY = [
 const AI_TELEMETRY_LOGS = [
   {
     stage: "EMBEDDER",
-    color: "#22d3ee",
+    color: "#34D399",
     text: "Projected query into 384-Dim L2 space (8.0× ID boost + 15 domain clusters)"
   },
   {
     stage: "CHROMADB",
-    color: "#3b82f6",
+    color: "#10B981",
     text: "Retrieved top-6 semantic vector chunks from deepshop_knowledge (sim: 0.94)"
   },
   {
     stage: "LIVE-SYNC",
-    color: "#a855f7",
+    color: "#FBBF24",
     text: "Synchronized dynamic inventory stock & active carrier checkpoint TRK-DPS-*"
   },
   {
     stage: "GROQ-LPU",
-    color: "#10b981",
+    color: "#34D399",
     text: "Streaming grounded response + hydrating [SUGGEST_PRODUCT] UI cards"
   },
   {
     stage: "BI-ENGINE",
-    color: "#f59e0b",
+    color: "#F59E0B",
     text: "Computed 5-pillar Store Health Score (77/100) & 30-day EBIT forecast"
   }
 ];
@@ -180,7 +180,7 @@ const AI_NEURAL_NODES = [
     title: "Natural Language Intent",
     subtitle: "Storefront Chat & Merchant Prompt",
     icon: "bi-chat-dots-fill",
-    color: "#22d3ee",
+    color: "#34D399",
     metric: "Regex + Context"
   },
   {
@@ -188,7 +188,7 @@ const AI_NEURAL_NODES = [
     title: "384-Dim Hybrid Embedder",
     subtitle: "Bigrams + 4-Grams + 15 Clusters",
     icon: "bi-bezier2",
-    color: "#3b82f6",
+    color: "#10B981",
     metric: "8.0× ID Salience"
   },
   {
@@ -196,7 +196,7 @@ const AI_NEURAL_NODES = [
     title: "ChromaDB Vector Store",
     subtitle: "Real-Time Dynamic Chunk Sync",
     icon: "bi-database-fill-gear",
-    color: "#8b5cf6",
+    color: "#F59E0B",
     metric: "38 Live Chunks"
   },
   {
@@ -204,7 +204,7 @@ const AI_NEURAL_NODES = [
     title: "3-Tier LLM Failover Pool",
     subtitle: "Groq LPU → OpenRouter → Offline",
     icon: "bi-cpu-fill",
-    color: "#ec4899",
+    color: "#FBBF24",
     metric: "100% Uptime SLA"
   },
   {
@@ -212,7 +212,7 @@ const AI_NEURAL_NODES = [
     title: "Generative UI & BI Action",
     subtitle: "Product Cards & Executive KPIs",
     icon: "bi-stars",
-    color: "#10b981",
+    color: "#10B981",
     metric: "77/100 Health Dial"
   }
 ];
@@ -403,7 +403,7 @@ const TECH_STACK_GROUPS = [
   {
     category: "Frontend Storefront & ERP UI",
     icon: "bi-window-stack",
-    color: "#3b82f6",
+    color: "#10B981",
     items: [
       "React 18.3 (Functional Hooks & Memoized Pipelines)",
       "TypeScript 5 (Strict Domain Interfaces)",
@@ -415,7 +415,7 @@ const TECH_STACK_GROUPS = [
   {
     category: "Core Commerce & ERP Backend",
     icon: "bi-hdd-rack",
-    color: "#8b5cf6",
+    color: "#F59E0B",
     items: [
       "Node.js (v20+) & Express.js REST Architecture",
       "TypeScript (tsx Runtime & Strict Type Safety)",
@@ -427,7 +427,7 @@ const TECH_STACK_GROUPS = [
   {
     category: "AI, RAG & Analytics Microservice",
     icon: "bi-stars",
-    color: "#22d3ee",
+    color: "#34D399",
     items: [
       "Python 3.10+ & FastAPI (Asynchronous Uvicorn ASGI)",
       "Pydantic v2 Schema Validation",
@@ -457,9 +457,9 @@ const AiTelemetryBar = () => {
     <div
       className="p-3 rounded-4 mb-4 d-flex align-items-center justify-content-between gap-3"
       style={{
-        background: "rgba(2, 6, 23, 0.82)",
-        border: "1px solid rgba(34, 211, 238, 0.3)",
-        boxShadow: "inset 0 0 20px rgba(34, 211, 238, 0.08)"
+        background: "rgba(9, 13, 22, 0.88)",
+        border: "1px solid rgba(16, 185, 129, 0.35)",
+        boxShadow: "inset 0 0 20px rgba(16, 185, 129, 0.08)"
       }}
     >
       <div className="d-flex align-items-center gap-2 overflow-hidden">
@@ -515,8 +515,8 @@ const AiPipelineFlow = () => {
       <div
         className="glass-v2 p-3 p-md-4 rounded-4 position-relative overflow-hidden"
         style={{
-          border: "1px solid rgba(59, 130, 246, 0.28)",
-          background: "rgba(2, 6, 23, 0.72)"
+          border: "1px solid rgba(16, 185, 129, 0.28)",
+          background: "rgba(9, 13, 22, 0.78)"
         }}
       >
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
@@ -542,7 +542,7 @@ const AiPipelineFlow = () => {
                   style={{
                     cursor: "pointer",
                     background: isActiveNode
-                      ? `linear-gradient(135deg, ${node.color}22, rgba(15, 23, 42, 0.9))`
+                      ? `linear-gradient(135deg, ${node.color}22, rgba(17, 24, 39, 0.92))`
                       : "rgba(255, 255, 255, 0.025)",
                     border: isActiveNode
                       ? `1px solid ${node.color}`
@@ -676,7 +676,7 @@ const DeepShop = () => {
     window.addEventListener("touchmove", handleTouchMove, { passive: true });
     window.addEventListener("touchend", handleMouseLeave, { passive: true });
 
-    const palette = ["#22d3ee", "#3b82f6", "#8b5cf6", "#38bdf8"];
+    const palette = ["#10B981", "#34D399", "#F59E0B", "#FBBF24"];
     const nodeCount = isMobile
       ? 11
       : Math.min(44, Math.max(24, Math.floor(width / 38)));
@@ -738,7 +738,7 @@ const DeepShop = () => {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+            ctx.strokeStyle = `rgba(16, 185, 129, ${alpha})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -748,11 +748,11 @@ const DeepShop = () => {
         const mdy = n.y - mouse.y;
         const mDistSq = mdx * mdx + mdy * mdy;
         if (mDistSq < maxCursorDistSq) {
-          const alpha = (1 - mDistSq / maxCursorDistSq) * 0.45;
+          const alpha = (1 - mDistSq / maxCursorDistSq) * 0.5;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
+          ctx.strokeStyle = `rgba(245, 158, 11, ${alpha})`;
           ctx.lineWidth = 1.2;
           ctx.stroke();
         }
@@ -761,7 +761,7 @@ const DeepShop = () => {
           const pulse = 0.65 + 0.35 * Math.sin(tick + n.pulseOffset);
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.radius * 2.5 * pulse, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(34, 211, 238, 0.08)";
+          ctx.fillStyle = "rgba(16, 185, 129, 0.1)";
           ctx.fill();
         }
 
@@ -789,7 +789,7 @@ const DeepShop = () => {
             const py = a.y + dy * p.progress;
             ctx.beginPath();
             ctx.arc(px, py, 2.3, 0, Math.PI * 2);
-            ctx.fillStyle = "#22d3ee";
+            ctx.fillStyle = "#FBBF24";
             ctx.fill();
           }
         }
@@ -915,17 +915,16 @@ const DeepShop = () => {
             <Link
               to="/projects"
               className="btn glass-v2 text-white px-3 py-2 rounded-pill small fw-bold text-decoration-none"
-              style={{ border: "1px solid rgba(255,255,255,0.15)" }}
+              style={{ border: "1px solid rgba(16, 185, 129, 0.25)" }}
             >
               <i className="bi bi-arrow-left me-2 text-info"></i>Back to Case Studies
             </Link>
             <span
               className="badge rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2"
               style={{
-                background: "rgba(34, 211, 238, 0.12)",
-                border: "1px solid rgba(34, 211, 238, 0.45)",
-                color: "#67e8f9",
-                boxShadow: "0 0 20px rgba(34, 211, 238, 0.2)"
+                background: "rgba(16, 185, 129, 0.14)",
+                border: "1px solid rgba(16, 185, 129, 0.42)",
+                color: "#34D399"
               }}
             >
               <span className="ai-pulse-dot" />
@@ -934,9 +933,9 @@ const DeepShop = () => {
             <span
               className="badge rounded-pill px-3 py-2"
               style={{
-                background: "rgba(139,92,246,0.15)",
-                border: "1px solid rgba(139,92,246,0.4)",
-                color: "#c4b5fd"
+                background: "rgba(245, 158, 11, 0.14)",
+                border: "1px solid rgba(245, 158, 11, 0.42)",
+                color: "#FBBF24"
               }}
             >
               React 18 • Node.js • FastAPI • ChromaDB
@@ -949,7 +948,7 @@ const DeepShop = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-sm glass-v2 text-white px-3 py-2 rounded-pill small fw-semibold d-inline-flex align-items-center gap-1"
-              style={{ border: "1px solid rgba(14, 165, 233, 0.5)", background: "rgba(14, 165, 233, 0.2)" }}
+              style={{ border: "1px solid rgba(16, 185, 129, 0.5)", background: "rgba(16, 185, 129, 0.18)" }}
             >
               <i className="bi bi-shop text-info"></i> Live Storefront <i className="bi bi-box-arrow-up-right ms-1" style={{ fontSize: "0.68rem" }}></i>
             </a>
@@ -958,30 +957,30 @@ const DeepShop = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-sm glass-v2 text-white px-3 py-2 rounded-pill small fw-semibold d-inline-flex align-items-center gap-1"
-              style={{ border: "1px solid rgba(168, 85, 247, 0.5)", background: "rgba(168, 85, 247, 0.2)" }}
+              style={{ border: "1px solid rgba(245, 158, 11, 0.5)", background: "rgba(245, 158, 11, 0.18)" }}
             >
-              <i className="bi bi-sliders text-primary"></i> Live Admin Panel <i className="bi bi-box-arrow-up-right ms-1" style={{ fontSize: "0.68rem" }}></i>
+              <i className="bi bi-sliders text-warning"></i> Live Admin Panel <i className="bi bi-box-arrow-up-right ms-1" style={{ fontSize: "0.68rem" }}></i>
             </a>
             <a
               href="#video-demo"
               className="btn btn-sm glass-v2 text-white px-3 py-2 rounded-pill small fw-semibold"
-              style={{ border: "1px solid rgba(34,211,238,0.25)" }}
+              style={{ border: "1px solid rgba(16, 185, 129, 0.3)" }}
             >
               <i className="bi bi-play-circle-fill text-info me-1"></i> Demo Video
             </a>
             <a
               href="#system-architecture"
               className="btn btn-sm glass-v2 text-white px-3 py-2 rounded-pill small fw-semibold"
-              style={{ border: "1px solid rgba(139,92,246,0.3)" }}
+              style={{ border: "1px solid rgba(245, 158, 11, 0.3)" }}
             >
-              <i className="bi bi-diagram-3-fill text-primary me-1"></i> AI Blueprint
+              <i className="bi bi-diagram-3-fill text-warning me-1"></i> AI Blueprint
             </a>
             <a
               href="https://github.com/DeepakAruldoss55/eshop-ai"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-sm glass-v2 text-white px-3 py-2 rounded-pill small fw-semibold"
-              style={{ border: "1px solid rgba(59,130,246,0.45)", background: "rgba(59,130,246,0.18)" }}
+              style={{ border: "1px solid rgba(255, 255, 255, 0.2)", background: "rgba(255, 255, 255, 0.06)" }}
             >
               <i className="bi bi-github me-1"></i> GitHub Repo
             </a>
@@ -994,9 +993,9 @@ const DeepShop = () => {
           data-aos="fade-up"
           style={{
             borderRadius: "36px",
-            border: "1px solid rgba(34, 211, 238, 0.35)",
+            border: "1px solid rgba(16, 185, 129, 0.35)",
             background:
-              "radial-gradient(circle at 88% 15%, rgba(34, 211, 238, 0.16), rgba(59, 130, 246, 0.12) 40%, rgba(2, 6, 23, 0.9) 80%)"
+              "radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.18), rgba(245, 158, 11, 0.1) 42%, rgba(9, 13, 22, 0.92) 82%)"
           }}
         >
           {/* Animated Laser Scanline Sweep */}
@@ -1007,12 +1006,11 @@ const DeepShop = () => {
               <div
                 className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3"
                 style={{
-                  background: "rgba(34, 211, 238, 0.12)",
-                  border: "1px solid rgba(34, 211, 238, 0.4)",
-                  boxShadow: "0 0 25px rgba(34, 211, 238, 0.2)"
+                  background: "rgba(16, 185, 129, 0.14)",
+                  border: "1px solid rgba(16, 185, 129, 0.42)"
                 }}
               >
-                <span className="spinner-grow spinner-grow-sm text-info" style={{ width: "8px", height: "8px" }}></span>
+                <span className="spinner-grow spinner-grow-sm text-primary" style={{ width: "8px", height: "8px" }}></span>
                 <span className="text-info small fw-bold text-uppercase" style={{ letterSpacing: "1.2px", fontSize: "0.75rem" }}>
                   Autonomous RAG Concierge • Executive BI Engine • Multi-Turn AI Copilot
                 </span>
@@ -1026,7 +1024,7 @@ const DeepShop = () => {
                 An end-to-end, AI-native commercial ecosystem uniting a{" "}
                 <strong className="text-info">React 18 + TypeScript Storefront</strong>, a{" "}
                 <strong className="text-primary">Domain-Driven Node.js/Express Microservice</strong>, a{" "}
-                <strong style={{ color: "#c4b5fd" }}>7-Module Enterprise Admin ERP</strong>, and a{" "}
+                <strong style={{ color: "#FBBF24" }}>7-Module Enterprise Admin ERP</strong>, and a{" "}
                 <strong className="text-info">Dual-Engine FastAPI + ChromaDB AI Microservice</strong>{" "}
                 featuring a 384-Dimensional Hybrid RAG Shopping Concierge and a Stateful Merchant Business Copilot.
               </p>
@@ -1038,9 +1036,9 @@ const DeepShop = () => {
               <div
                 className="d-flex flex-wrap gap-2 align-items-center p-2 px-3 rounded-4 mb-4"
                 style={{
-                  background: "rgba(2, 6, 23, 0.75)",
-                  border: "1px solid rgba(34, 211, 238, 0.45)",
-                  boxShadow: "0 0 25px rgba(34, 211, 238, 0.18)"
+                  background: "rgba(9, 13, 22, 0.82)",
+                  border: "1px solid rgba(16, 185, 129, 0.4)",
+                  boxShadow: "0 6px 24px rgba(16, 185, 129, 0.15)"
                 }}
               >
                 <span className="text-info fw-bold small me-2 d-inline-flex align-items-center gap-2">
@@ -1051,10 +1049,11 @@ const DeepShop = () => {
                   href="https://3000-agraczlsmaovqae4dltfgt2nte.instabox.tech/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-sm px-3 py-2 rounded-pill fw-bold text-white d-inline-flex align-items-center gap-2"
+                  className="btn btn-sm px-3 py-2 rounded-pill fw-bold d-inline-flex align-items-center gap-2"
                   style={{
-                    background: "linear-gradient(135deg, #0284c7, #0ea5e9)",
-                    boxShadow: "0 0 16px rgba(14, 165, 233, 0.5)",
+                    background: "linear-gradient(135deg, #10B981, #34D399)",
+                    color: "#090D16",
+                    boxShadow: "0 4px 14px rgba(16, 185, 129, 0.45)",
                     border: "none",
                     fontSize: "0.85rem"
                   }}
@@ -1066,10 +1065,11 @@ const DeepShop = () => {
                   href="https://3000-agraczlsmaovqae4dltfgt2nte.instabox.tech/admin"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-sm px-3 py-2 rounded-pill fw-bold text-white d-inline-flex align-items-center gap-2"
+                  className="btn btn-sm px-3 py-2 rounded-pill fw-bold d-inline-flex align-items-center gap-2"
                   style={{
-                    background: "linear-gradient(135deg, #7c3aed, #a855f7)",
-                    boxShadow: "0 0 16px rgba(168, 85, 247, 0.5)",
+                    background: "linear-gradient(135deg, #F59E0B, #FBBF24)",
+                    color: "#090D16",
+                    boxShadow: "0 4px 14px rgba(245, 158, 11, 0.45)",
                     border: "none",
                     fontSize: "0.85rem"
                   }}
@@ -1093,9 +1093,8 @@ const DeepShop = () => {
                   onClick={() => seekToSeconds(145)}
                   className="btn glass-v2 text-white px-4 py-3 rounded-4 fw-bold"
                   style={{
-                    border: "1px solid rgba(34, 211, 238, 0.45)",
-                    background: "rgba(34, 211, 238, 0.1)",
-                    boxShadow: "0 0 20px rgba(34, 211, 238, 0.15)"
+                    border: "1px solid rgba(16, 185, 129, 0.45)",
+                    background: "rgba(16, 185, 129, 0.12)"
                   }}
                 >
                   <i className="bi bi-robot text-info me-2"></i>Jump to AI RAG & Copilot Demo
@@ -1117,9 +1116,9 @@ const DeepShop = () => {
               <div
                 className="p-4 rounded-4 position-relative overflow-hidden"
                 style={{
-                  background: "rgba(2, 6, 23, 0.78)",
-                  border: "1px solid rgba(34, 211, 238, 0.28)",
-                  boxShadow: "0 0 40px rgba(59, 130, 246, 0.2)"
+                  background: "rgba(9, 13, 22, 0.82)",
+                  border: "1px solid rgba(16, 185, 129, 0.3)",
+                  boxShadow: "0 0 40px rgba(16, 185, 129, 0.15)"
                 }}
               >
                 {/* Animated Holographic AI Core Reactor */}
@@ -1130,7 +1129,7 @@ const DeepShop = () => {
                       <div className="ai-ring ai-ring-middle" />
                       <div className="ai-ring ai-ring-inner" />
                       <div className="ai-core-center">
-                        <i className="bi bi-cpu-fill text-info fs-4"></i>
+                        <i className="bi bi-cpu-fill text-white fs-4"></i>
                       </div>
                     </div>
                     <div>
@@ -1149,7 +1148,7 @@ const DeepShop = () => {
                     </div>
                   </div>
                   <div className="text-end d-none d-sm-block">
-                    <span className="badge rounded-pill px-3 py-2 font-monospace" style={{ background: "rgba(16, 185, 129, 0.15)", border: "1px solid rgba(16, 185, 129, 0.4)", color: "#34d399" }}>
+                    <span className="badge rounded-pill px-3 py-2 font-monospace" style={{ background: "rgba(245, 158, 11, 0.16)", border: "1px solid rgba(245, 158, 11, 0.45)", color: "#FBBF24" }}>
                       77/100 BI Health
                     </span>
                   </div>
@@ -1157,16 +1156,16 @@ const DeepShop = () => {
 
                 <div className="row g-3">
                   {[
-                    { value: "384-Dim", label: "Hybrid Vector Embeddings", icon: "bi-bezier2", color: "#22d3ee" },
-                    { value: "3-Tier LLM", label: "Groq • OpenRouter • Offline", icon: "bi-cpu-fill", color: "#3b82f6" },
-                    { value: "3 Services", label: "React • Express • FastAPI", icon: "bi-boxes", color: "#8b5cf6" },
-                    { value: "7 Modules", label: "Full ERP, P&L & CRM Suite", icon: "bi-bar-chart-steps", color: "#10b981" }
+                    { value: "384-Dim", label: "Hybrid Vector Embeddings", icon: "bi-bezier2", color: "#34D399" },
+                    { value: "3-Tier LLM", label: "Groq • OpenRouter • Offline", icon: "bi-cpu-fill", color: "#FBBF24" },
+                    { value: "3 Services", label: "React • Express • FastAPI", icon: "bi-boxes", color: "#10B981" },
+                    { value: "7 Modules", label: "Full ERP, P&L & CRM Suite", icon: "bi-bar-chart-steps", color: "#F59E0B" }
                   ].map((stat, idx) => (
                     <div key={idx} className="col-6">
                       <div
                         className="p-3 rounded-3 h-100 ai-metric-tile position-relative overflow-hidden"
                         style={{
-                          background: "rgba(255,255,255,0.03)",
+                          background: "rgba(255, 255, 255, 0.03)",
                           border: `1px solid ${stat.color}33`
                         }}
                       >
@@ -1207,7 +1206,7 @@ const DeepShop = () => {
             </div>
 
             <div className="d-flex flex-wrap align-items-center gap-2">
-              <div className="d-flex align-items-center gap-1 p-1 rounded-pill glass-v2" style={{ border: "1px solid rgba(255,255,255,0.1)" }}>
+              <div className="d-flex align-items-center gap-1 p-1 rounded-pill glass-v2" style={{ border: "1px solid rgba(255, 255, 255, 0.12)" }}>
                 <span className="text-white-50 small px-2">Speed:</span>
                 {[1, 1.25, 1.5, 2].map((rate) => (
                   <button
@@ -1215,9 +1214,13 @@ const DeepShop = () => {
                     type="button"
                     onClick={() => handleSpeedChange(rate)}
                     className={`btn btn-sm rounded-pill px-2 py-1 fw-bold ${
-                      playbackRate === rate ? "btn-primary text-white" : "text-white-50"
+                      playbackRate === rate ? "ai-speed-active" : "text-white-50"
                     }`}
-                    style={{ fontSize: "0.78rem" }}
+                    style={{
+                      fontSize: "0.78rem",
+                      background: playbackRate === rate ? "linear-gradient(135deg, #10B981, #F59E0B)" : "transparent",
+                      color: playbackRate === rate ? "#090D16" : undefined
+                    }}
                   >
                     {rate}x
                   </button>
@@ -1228,7 +1231,7 @@ const DeepShop = () => {
                 type="button"
                 onClick={() => setIsTheaterMode(!isTheaterMode)}
                 className="btn btn-sm glass-v2 text-white px-3 py-2 rounded-pill fw-semibold"
-                style={{ border: "1px solid rgba(34,211,238,0.3)" }}
+                style={{ border: "1px solid rgba(16, 185, 129, 0.35)" }}
               >
                 <i className={`bi ${isTheaterMode ? "bi-fullscreen-exit" : "bi-aspect-ratio"} me-2 text-info`}></i>
                 {isTheaterMode ? "Standard View" : "Theater Mode"}
@@ -1243,8 +1246,8 @@ const DeepShop = () => {
                 className="glass-v2 p-3 p-md-4 h-100 d-flex flex-column position-relative overflow-hidden"
                 style={{
                   borderRadius: "28px",
-                  border: "1px solid rgba(34, 211, 238, 0.35)",
-                  boxShadow: "0 25px 70px rgba(0, 0, 0, 0.65), 0 0 35px rgba(34, 211, 238, 0.12)"
+                  border: "1px solid rgba(16, 185, 129, 0.32)",
+                  boxShadow: "0 25px 70px rgba(0, 0, 0, 0.7), 0 0 35px rgba(16, 185, 129, 0.12)"
                 }}
               >
                 {/* Video Window Top Bar */}
@@ -1258,7 +1261,14 @@ const DeepShop = () => {
                     </span>
                   </div>
                   <div className="d-flex align-items-center gap-2">
-                    <span className="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 px-3 py-1 rounded-pill d-inline-flex align-items-center gap-2">
+                    <span
+                      className="badge px-3 py-1 rounded-pill d-inline-flex align-items-center gap-2"
+                      style={{
+                        background: "rgba(16, 185, 129, 0.16)",
+                        border: "1px solid rgba(16, 185, 129, 0.4)",
+                        color: "#34D399"
+                      }}
+                    >
                       <span className="ai-pulse-dot" />
                       Now Showing: {activeChapter.badge}
                     </span>
@@ -1271,7 +1281,7 @@ const DeepShop = () => {
                 {/* HTML5 Video Player */}
                 <div
                   className="position-relative rounded-4 overflow-hidden bg-black"
-                  style={{ border: "1px solid rgba(34,211,238,0.2)" }}
+                  style={{ border: "1px solid rgba(16, 185, 129, 0.25)" }}
                 >
                   <video
                     ref={videoRef}
@@ -1288,7 +1298,7 @@ const DeepShop = () => {
                       maxHeight: isTheaterMode ? "78vh" : "520px",
                       display: "block",
                       objectFit: "contain",
-                      backgroundColor: "#020617"
+                      backgroundColor: "#090D16"
                     }}
                   >
                     Your browser does not support the HTML5 video tag.
@@ -1299,8 +1309,8 @@ const DeepShop = () => {
                 <div
                   className="mt-3 p-3 p-md-4 rounded-4"
                   style={{
-                    background: "rgba(15, 23, 42, 0.78)",
-                    border: "1px solid rgba(34, 211, 238, 0.25)"
+                    background: "rgba(9, 13, 22, 0.82)",
+                    border: "1px solid rgba(16, 185, 129, 0.25)"
                   }}
                 >
                   <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
@@ -1308,8 +1318,14 @@ const DeepShop = () => {
                       <button
                         type="button"
                         onClick={togglePlay}
-                        className="btn btn-sm btn-primary rounded-circle d-flex align-items-center justify-content-center"
-                        style={{ width: "36px", height: "36px" }}
+                        className="btn btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                        style={{
+                          width: "36px",
+                          height: "36px",
+                          background: "linear-gradient(135deg, #10B981, #F59E0B)",
+                          color: "#090D16",
+                          border: "none"
+                        }}
                         title={isPlaying ? "Pause" : "Play"}
                       >
                         <i className={`bi ${isPlaying ? "bi-pause-fill" : "bi-play-fill"} fs-5`}></i>
@@ -1335,8 +1351,8 @@ const DeepShop = () => {
                         key={i}
                         className="d-inline-flex align-items-start gap-2 px-3 py-2 rounded-3 text-white text-start"
                         style={{
-                          background: "rgba(34, 211, 238, 0.1)",
-                          border: "1px solid rgba(34, 211, 238, 0.28)",
+                          background: "rgba(16, 185, 129, 0.1)",
+                          border: "1px solid rgba(16, 185, 129, 0.28)",
                           fontSize: "0.78rem",
                           lineHeight: 1.45,
                           whiteSpace: "normal",
@@ -1359,7 +1375,7 @@ const DeepShop = () => {
                 className="glass-v2 p-3 p-sm-4 h-100 d-flex flex-column"
                 style={{
                   borderRadius: "28px",
-                  border: "1px solid rgba(59, 130, 246, 0.25)"
+                  border: "1px solid rgba(16, 185, 129, 0.25)"
                 }}
               >
                 <div className="d-flex justify-content-between align-items-start align-items-sm-center gap-2 mb-3 pb-2 border-bottom border-white border-opacity-10">
@@ -1372,7 +1388,14 @@ const DeepShop = () => {
                       Click any timestamp to jump directly to that feature
                     </span>
                   </div>
-                  <span className="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 rounded-pill px-3 py-2 flex-shrink-0">
+                  <span
+                    className="badge rounded-pill px-3 py-2 flex-shrink-0"
+                    style={{
+                      background: "rgba(245, 158, 11, 0.15)",
+                      color: "#FBBF24",
+                      border: "1px solid rgba(245, 158, 11, 0.4)"
+                    }}
+                  >
                     7 Scenes
                   </span>
                 </div>
@@ -1393,12 +1416,12 @@ const DeepShop = () => {
                         className="text-start p-3 rounded-4 transition-smooth w-100"
                         style={{
                           background: isActive
-                            ? "linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(139, 92, 246, 0.22))"
+                            ? "linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(245, 158, 11, 0.16))"
                             : "rgba(255, 255, 255, 0.03)",
                           border: isActive
-                            ? "1px solid rgba(34, 211, 238, 0.65)"
+                            ? "1px solid rgba(16, 185, 129, 0.65)"
                             : "1px solid rgba(255, 255, 255, 0.07)",
-                          boxShadow: isActive ? "0 0 20px rgba(34, 211, 238, 0.2)" : "none",
+                          boxShadow: isActive ? "0 0 20px rgba(16, 185, 129, 0.2)" : "none",
                           cursor: "pointer"
                         }}
                       >
@@ -1406,8 +1429,8 @@ const DeepShop = () => {
                           <span
                             className="badge rounded-pill px-2 py-1 font-monospace"
                             style={{
-                              background: isActive ? "#0ea5e9" : "rgba(255,255,255,0.08)",
-                              color: "#fff",
+                              background: isActive ? "#10B981" : "rgba(255, 255, 255, 0.08)",
+                              color: isActive ? "#090D16" : "#FFFFFF",
                               fontSize: "0.72rem"
                             }}
                           >
@@ -1463,11 +1486,11 @@ const DeepShop = () => {
               <div key={i} className="col-md-6" data-aos="zoom-in-up" data-aos-delay={i * 100}>
                 <div
                   className="glass-v2 p-3 rounded-4 h-100 d-flex flex-column ai-snapshot-card"
-                  style={{ border: "1px solid rgba(34, 211, 238, 0.2)" }}
+                  style={{ border: "1px solid rgba(16, 185, 129, 0.2)" }}
                 >
                   <div
                     className="position-relative rounded-3 overflow-hidden mb-3"
-                    style={{ cursor: "pointer", border: "1px solid rgba(255,255,255,0.08)" }}
+                    style={{ cursor: "pointer", border: "1px solid rgba(255, 255, 255, 0.08)" }}
                     onClick={() => setSelectedScreenshot(shot)}
                   >
                     <img
@@ -1479,17 +1502,18 @@ const DeepShop = () => {
                     <div
                       className="position-absolute top-0 start-0 m-3 px-3 py-1 rounded-pill small fw-bold text-white"
                       style={{
-                        background: "rgba(15, 23, 42, 0.85)",
+                        background: "rgba(9, 13, 22, 0.88)",
                         backdropFilter: "blur(8px)",
-                        border: "1px solid rgba(34, 211, 238, 0.45)"
+                        border: "1px solid rgba(16, 185, 129, 0.45)"
                       }}
                     >
                       {shot.badge}
                     </div>
                     <div
-                      className="position-absolute bottom-0 end-0 m-3 px-3 py-1 rounded-pill small fw-bold text-white"
+                      className="position-absolute bottom-0 end-0 m-3 px-3 py-1 rounded-pill small fw-bold"
                       style={{
-                        background: "linear-gradient(135deg, #0ea5e9, #6366f1)"
+                        background: "linear-gradient(135deg, #10B981, #F59E0B)",
+                        color: "#090D16"
                       }}
                     >
                       <i className="bi bi-arrows-fullscreen me-1"></i> Enlarge
@@ -1551,13 +1575,13 @@ const DeepShop = () => {
                   className="btn px-4 py-3 rounded-4 fw-bold d-flex align-items-center justify-content-center gap-2 transition-smooth ai-arch-tab-btn"
                   style={{
                     background: active
-                      ? "linear-gradient(135deg, #0ea5e9, #6366f1)"
-                      : "rgba(30, 41, 59, 0.55)",
-                    color: "#fff",
+                      ? "linear-gradient(135deg, #10B981, #F59E0B)"
+                      : "rgba(17, 24, 39, 0.75)",
+                    color: active ? "#090D16" : "#F8FAFC",
                     border: active
-                      ? "1px solid rgba(34, 211, 238, 0.6)"
-                      : "1px solid rgba(255,255,255,0.1)",
-                    boxShadow: active ? "0 10px 30px rgba(34, 211, 238, 0.3)" : "none"
+                      ? "1px solid #10B981"
+                      : "1px solid rgba(255, 255, 255, 0.1)",
+                    boxShadow: active ? "0 10px 30px rgba(16, 185, 129, 0.35)" : "none"
                   }}
                 >
                   <i className={`bi ${tab.icon} flex-shrink-0`}></i>
@@ -1572,7 +1596,7 @@ const DeepShop = () => {
             className="glass-v2 p-3 p-sm-4 p-lg-5 position-relative overflow-hidden"
             style={{
               borderRadius: "32px",
-              border: "1px solid rgba(34, 211, 238, 0.3)"
+              border: "1px solid rgba(16, 185, 129, 0.3)"
             }}
           >
             <div className="mb-4">
@@ -1591,8 +1615,8 @@ const DeepShop = () => {
                   <div
                     className="p-3 rounded-4 h-100"
                     style={{
-                      background: "rgba(2, 6, 23, 0.65)",
-                      border: "1px solid rgba(34, 211, 238, 0.18)"
+                      background: "rgba(9, 13, 22, 0.72)",
+                      border: "1px solid rgba(16, 185, 129, 0.2)"
                     }}
                   >
                     <span className="text-info small fw-bold text-uppercase d-block mb-1" style={{ fontSize: "0.72rem", letterSpacing: "0.8px" }}>
@@ -1613,9 +1637,9 @@ const DeepShop = () => {
             <div
               className="p-3 p-md-4 rounded-4 mb-4 position-relative overflow-hidden"
               style={{
-                background: "#020617",
-                border: "1px solid rgba(34, 211, 238, 0.35)",
-                boxShadow: "inset 0 0 30px rgba(34, 211, 238, 0.06)"
+                background: "#090D16",
+                border: "1px solid rgba(16, 185, 129, 0.35)",
+                boxShadow: "inset 0 0 30px rgba(16, 185, 129, 0.06)"
               }}
             >
               <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom border-white border-opacity-10">
@@ -1624,7 +1648,14 @@ const DeepShop = () => {
                   <i className="bi bi-terminal-fill flex-shrink-0"></i>
                   <span className="text-break">{currentArch.codeTitle}</span>
                 </span>
-                <span className="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 small font-monospace flex-shrink-0">
+                <span
+                  className="badge small font-monospace flex-shrink-0"
+                  style={{
+                    background: "rgba(245, 158, 11, 0.16)",
+                    color: "#FBBF24",
+                    border: "1px solid rgba(245, 158, 11, 0.4)"
+                  }}
+                >
                   AI Production Pipeline
                 </span>
               </div>
@@ -1633,7 +1664,7 @@ const DeepShop = () => {
                   className="mb-0 text-white font-monospace text-start ai-diagram-pre"
                   style={{
                     lineHeight: 1.55,
-                    color: "#e2e8f0"
+                    color: "#E2E8F0"
                   }}
                 >
                   {currentArch.codeDiagram}
@@ -1649,7 +1680,7 @@ const DeepShop = () => {
                     className="p-4 rounded-4 h-100"
                     style={{
                       background: "rgba(255, 255, 255, 0.03)",
-                      border: "1px solid rgba(34, 211, 238, 0.15)"
+                      border: "1px solid rgba(16, 185, 129, 0.16)"
                     }}
                   >
                     <h5 className="text-white fw-bold mb-2 d-flex align-items-center gap-2">
@@ -1721,9 +1752,9 @@ const DeepShop = () => {
           className="glass-v2 p-4 p-md-5 text-center rounded-5 position-relative overflow-hidden"
           data-aos="zoom-in"
           style={{
-            border: "1px solid rgba(34, 211, 238, 0.35)",
+            border: "1px solid rgba(16, 185, 129, 0.35)",
             background:
-              "linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(59, 130, 246, 0.12), rgba(139, 92, 246, 0.12))"
+              "linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(9, 13, 22, 0.85), rgba(245, 158, 11, 0.14))"
           }}
         >
           <h3 className="text-white fw-bold mb-2" style={{ fontSize: "1.8rem" }}>
@@ -1746,30 +1777,30 @@ const DeepShop = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="btn glass-v2 text-white px-4 py-3 rounded-4 fw-bold d-inline-flex align-items-center gap-2"
-              style={{ border: "1px solid rgba(168, 85, 247, 0.45)", background: "rgba(168, 85, 247, 0.15)" }}
+              style={{ border: "1px solid rgba(245, 158, 11, 0.45)", background: "rgba(245, 158, 11, 0.15)" }}
             >
-              <i className="bi bi-gear-wide-connected fs-5 text-primary"></i> Live Admin Panel <i className="bi bi-box-arrow-up-right ms-1" style={{ fontSize: "0.75rem" }}></i>
+              <i className="bi bi-gear-wide-connected fs-5 text-warning"></i> Live Admin Panel <i className="bi bi-box-arrow-up-right ms-1" style={{ fontSize: "0.75rem" }}></i>
             </a>
             <a
               href="https://github.com/DeepakAruldoss55/eshop-ai"
               target="_blank"
               rel="noopener noreferrer"
               className="btn glass-v2 text-white px-4 py-3 rounded-4 fw-bold d-inline-flex align-items-center gap-2"
-              style={{ border: "1px solid rgba(255,255,255,0.2)" }}
+              style={{ border: "1px solid rgba(255, 255, 255, 0.2)" }}
             >
               <i className="bi bi-github fs-5"></i> GitHub Repository
             </a>
             <Link
               to="/projects"
               className="btn glass-v2 text-white px-4 py-3 rounded-4 fw-bold"
-              style={{ border: "1px solid rgba(34, 211, 238, 0.45)", background: "rgba(34, 211, 238, 0.12)" }}
+              style={{ border: "1px solid rgba(16, 185, 129, 0.45)", background: "rgba(16, 185, 129, 0.14)" }}
             >
-              <i className="bi bi-grid-fill me-2"></i> View All Portfolio Projects
+              <i className="bi bi-grid-fill me-2 text-info"></i> View All Portfolio Projects
             </Link>
             <Link
               to="/"
               className="btn glass-v2 text-white px-4 py-3 rounded-4 fw-bold"
-              style={{ border: "1px solid rgba(255,255,255,0.2)" }}
+              style={{ border: "1px solid rgba(255, 255, 255, 0.2)" }}
             >
               <i className="bi bi-house-door-fill me-2"></i> Back to Portfolio Home
             </Link>
@@ -1782,27 +1813,34 @@ const DeepShop = () => {
         <div
           className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3"
           style={{
-            zIndex: 2000,
-            background: "rgba(2, 6, 23, 0.88)",
-            backdropFilter: "blur(12px)"
+            zIndex: 120000,
+            background: "rgba(9, 13, 22, 0.88)",
+            backdropFilter: "blur(14px)"
           }}
           onClick={() => setSelectedScreenshot(null)}
         >
           <div
             className="glass-v2 p-3 p-md-4 rounded-4 position-relative"
-            style={{ maxWidth: "1100px", width: "100%", border: "1px solid rgba(34,211,238,0.45)" }}
+            style={{
+              maxWidth: "1100px",
+              width: "100%",
+              background: "rgba(17, 24, 39, 0.96)",
+              border: "1px solid rgba(16, 185, 129, 0.45)"
+            }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="d-flex justify-content-between align-items-center mb-3">
               <div>
-                <span className="badge bg-info text-dark fw-bold me-2">{selectedScreenshot.badge}</span>
+                <span className="badge fw-bold me-2" style={{ background: "#10B981", color: "#090D16" }}>
+                  {selectedScreenshot.badge}
+                </span>
                 <strong className="text-white">{selectedScreenshot.title}</strong>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedScreenshot(null)}
                 className="btn btn-sm btn-outline-light rounded-circle"
-                style={{ width: "34px", height: "34px" }}
+                style={{ width: "36px", height: "36px" }}
               >
                 <i className="bi bi-x-lg"></i>
               </button>
@@ -1811,7 +1849,7 @@ const DeepShop = () => {
               src={`${process.env.PUBLIC_URL}${selectedScreenshot.src}`}
               alt={selectedScreenshot.title}
               className="img-fluid rounded-3 w-100 mb-3"
-              style={{ maxHeight: "72vh", objectFit: "contain", background: "#020617" }}
+              style={{ maxHeight: "72vh", objectFit: "contain", background: "#090D16" }}
             />
             <div className="d-flex flex-wrap justify-content-between align-items-center gap-2">
               <p className="text-white-50 small mb-0">{selectedScreenshot.caption}</p>
@@ -1822,7 +1860,8 @@ const DeepShop = () => {
                   setSelectedScreenshot(null);
                   seekToSeconds(t);
                 }}
-                className="btn btn-sm btn-primary rounded-pill px-3 py-2 fw-bold"
+                className="btn btn-sm rounded-pill px-3 py-2 fw-bold"
+                style={{ background: "linear-gradient(135deg, #10B981, #F59E0B)", color: "#090D16", border: "none" }}
               >
                 <i className="bi bi-play-fill me-1"></i> Jump to Video Scene ({formatTime(selectedScreenshot.jumpTime)})
               </button>
@@ -1831,7 +1870,7 @@ const DeepShop = () => {
         </div>
       )}
 
-      {/* AI Animations & Holographic Keyframes */}
+      {/* AI Animations & Obsidian-Emerald-Gold Holographic Keyframes */}
       <style>{`
         .ai-cyber-grid-overlay {
           position: absolute;
@@ -1840,8 +1879,8 @@ const DeepShop = () => {
           right: 0;
           height: 620px;
           background-image:
-            linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+            linear-gradient(to right, rgba(16, 185, 129, 0.07) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
           background-size: 48px 48px;
           mask-image: radial-gradient(ellipse at 50% 20%, rgba(0, 0, 0, 0.9) 20%, transparent 75%);
           -webkit-mask-image: radial-gradient(ellipse at 50% 20%, rgba(0, 0, 0, 0.9) 20%, transparent 75%);
@@ -1858,9 +1897,9 @@ const DeepShop = () => {
           background: linear-gradient(
             to bottom,
             transparent,
-            rgba(34, 211, 238, 0.06),
-            rgba(34, 211, 238, 0.18),
-            rgba(34, 211, 238, 0.06),
+            rgba(16, 185, 129, 0.06),
+            rgba(16, 185, 129, 0.18),
+            rgba(245, 158, 11, 0.08),
             transparent
           );
           transform: translateY(-120%);
@@ -1893,8 +1932,8 @@ const DeepShop = () => {
           width: 8px;
           height: 8px;
           border-radius: 50%;
-          background: #22d3ee;
-          box-shadow: 0 0 12px #22d3ee;
+          background: #10B981;
+          box-shadow: 0 0 12px #10B981;
           display: inline-block;
           animation: aiDotPulse 1.6s infinite ease-in-out;
         }
@@ -1923,7 +1962,7 @@ const DeepShop = () => {
         .ai-ring-outer {
           width: 74px;
           height: 74px;
-          border: 1.5px dashed rgba(34, 211, 238, 0.55);
+          border: 1.5px dashed rgba(16, 185, 129, 0.6);
           animation: aiSpinClockwise 12s linear infinite;
         }
 
@@ -1931,15 +1970,15 @@ const DeepShop = () => {
           width: 56px;
           height: 56px;
           border: 1.5px solid transparent;
-          border-top-color: #3b82f6;
-          border-bottom-color: #8b5cf6;
+          border-top-color: #10B981;
+          border-bottom-color: #F59E0B;
           animation: aiSpinCounter 7s linear infinite;
         }
 
         .ai-ring-inner {
           width: 40px;
           height: 40px;
-          border: 1.5px dotted rgba(168, 85, 247, 0.7);
+          border: 1.5px dotted rgba(245, 158, 11, 0.75);
           animation: aiSpinClockwise 5s linear infinite;
         }
 
@@ -1947,11 +1986,11 @@ const DeepShop = () => {
           width: 30px;
           height: 30px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(34, 211, 238, 0.35), rgba(15, 23, 42, 0.9));
+          background: radial-gradient(circle, rgba(16, 185, 129, 0.45), rgba(9, 13, 22, 0.92));
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+          box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
           animation: aiCoreBreath 2.5s ease-in-out infinite;
         }
 
@@ -1966,15 +2005,15 @@ const DeepShop = () => {
         }
 
         @keyframes aiCoreBreath {
-          0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(34, 211, 238, 0.45); }
-          50% { transform: scale(1.12); box-shadow: 0 0 28px rgba(34, 211, 238, 0.85); }
+          0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(16, 185, 129, 0.45); }
+          50% { transform: scale(1.12); box-shadow: 0 0 28px rgba(245, 158, 11, 0.65); }
         }
 
         .ai-wave-bar {
           width: 3px;
           height: 6px;
           border-radius: 2px;
-          background: linear-gradient(to top, #3b82f6, #22d3ee);
+          background: linear-gradient(to top, #10B981, #F59E0B);
           animation: aiWaveBounce 1.1s ease-in-out infinite;
         }
 
@@ -1998,8 +2037,8 @@ const DeepShop = () => {
 
         .ai-metric-tile:hover {
           transform: translateY(-4px);
-          box-shadow: 0 10px 25px rgba(34, 211, 238, 0.18);
-          border-color: rgba(34, 211, 238, 0.55) !important;
+          box-shadow: 0 10px 25px rgba(16, 185, 129, 0.2);
+          border-color: rgba(245, 158, 11, 0.55) !important;
         }
 
         .ai-snapshot-card:hover .ai-snapshot-img {

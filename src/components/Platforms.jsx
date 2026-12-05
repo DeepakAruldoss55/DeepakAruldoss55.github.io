@@ -64,18 +64,18 @@ const Platforms = () => {
                   style={{ 
                     width: '64px', 
                     height: '64px', 
-                    background: 'rgba(59,130,246,0.1)',
+                    background: 'rgba(16, 185, 129, 0.1)',
                     borderRadius: '18px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    border: '1px solid rgba(59,130,246,0.2)'
+                    border: '1px solid rgba(16, 185, 129, 0.25)'
                   }}
                 >
                   <i className={`${platform.icon} text-gradient fs-2`}></i>
                 </div>
                 <h3 className="text-white mb-2 fw-bold" style={{ fontSize: '1.35rem' }}>{platform.title}</h3>
-                <p className="text-white small mb-0" style={{ lineHeight: '1.6', opacity: 0.9 }}>{platform.description}</p>
+                <p className="text-white small mb-0" style={{ lineHeight: '1.6', opacity: 0.88 }}>{platform.description}</p>
               </div>
             </div>
           ))}

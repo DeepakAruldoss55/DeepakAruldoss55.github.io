@@ -168,7 +168,7 @@ const InteractiveBackground = () => {
           px = midX + (x2 - midX) * t;
           py = y2;
         }
-        ctx.fillStyle = "#34d399";
+        ctx.fillStyle = "#F59E0B";
         ctx.fillRect(px - 2.2, py - 2.2, 4.4, 4.4);
       }
     };
@@ -178,8 +178,8 @@ const InteractiveBackground = () => {
       ? 11
       : Math.min(42, Math.max(24, Math.floor(width / 38)));
 
-    const homePalette = ["#8b5cf6", "#6366f1", "#3b82f6", "#f59e0b", "#ec4899"];
-    const projectsPalette = ["#10b981", "#06b6d4", "#3b82f6", "#34d399"];
+    const homePalette = ["#10B981", "#34D399", "#F59E0B", "#FBBF24", "#059669"];
+    const projectsPalette = ["#10B981", "#34D399", "#F59E0B", "#14B8A6"];
 
     const nodes = Array.from({ length: nodeCount }, (_, idx) => {
       const palette = mode === "projects-circuit" ? projectsPalette : homePalette;
@@ -229,7 +229,7 @@ const InteractiveBackground = () => {
         ctx.strokeStyle =
           mode === "projects-circuit"
             ? `rgba(16, 185, 129, ${rip.alpha})`
-            : `rgba(139, 92, 246, ${rip.alpha})`;
+            : `rgba(245, 158, 11, ${rip.alpha})`;
         ctx.lineWidth = 1.4;
         ctx.stroke();
         if (rip.radius >= rip.maxRadius || rip.alpha < 0.02) {
@@ -262,11 +262,11 @@ const InteractiveBackground = () => {
             const dy = n.y - m.y;
             const distSq = dx * dx + dy * dy;
             if (distSq < maxLinkDistSq) {
-              const alpha = (1 - distSq / maxLinkDistSq) * 0.18;
+              const alpha = (1 - distSq / maxLinkDistSq) * 0.2;
               ctx.beginPath();
               ctx.moveTo(n.x, n.y);
               ctx.lineTo(m.x, m.y);
-              ctx.strokeStyle = `rgba(139, 92, 246, ${alpha})`;
+              ctx.strokeStyle = `rgba(16, 185, 129, ${alpha})`;
               ctx.lineWidth = 0.9;
               ctx.stroke();
             }
@@ -289,7 +289,7 @@ const InteractiveBackground = () => {
               ctx.beginPath();
               ctx.moveTo(n.x, n.y);
               ctx.lineTo(mouse.smoothX, mouse.smoothY);
-              ctx.strokeStyle = `rgba(168, 85, 247, ${alpha})`;
+              ctx.strokeStyle = `rgba(16, 185, 129, ${alpha})`;
               ctx.lineWidth = 1.25;
               ctx.stroke();
 
@@ -299,7 +299,7 @@ const InteractiveBackground = () => {
               const sy = n.y + mdy * sparkT;
               ctx.beginPath();
               ctx.arc(sx, sy, 2, 0, Math.PI * 2);
-              ctx.fillStyle = "#f59e0b";
+              ctx.fillStyle = "#F59E0B";
               ctx.fill();
             }
           }
@@ -308,7 +308,7 @@ const InteractiveBackground = () => {
           if (!isMobile) {
             const glowScale = 1 + 0.22 * Math.sin(tick * 2 + n.phase);
             drawPolygon(n.x, n.y, n.size * 2 * glowScale, n.sides, n.rotation);
-            ctx.strokeStyle = "rgba(139, 92, 246, 0.22)";
+            ctx.strokeStyle = "rgba(16, 185, 129, 0.24)";
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -324,13 +324,13 @@ const InteractiveBackground = () => {
           ctx.translate(mouse.smoothX, mouse.smoothY);
           ctx.rotate(tick * 0.8);
           drawPolygon(0, 0, 16, 6, 0);
-          ctx.strokeStyle = "rgba(168, 85, 247, 0.55)";
+          ctx.strokeStyle = "rgba(16, 185, 129, 0.65)";
           ctx.lineWidth = 1.2;
           ctx.stroke();
 
           ctx.rotate(-tick * 1.6);
           drawPolygon(0, 0, 8, 4, 0);
-          ctx.strokeStyle = "rgba(245, 158, 11, 0.7)";
+          ctx.strokeStyle = "rgba(245, 158, 11, 0.78)";
           ctx.lineWidth = 1.2;
           ctx.stroke();
           ctx.restore();
@@ -354,14 +354,14 @@ const InteractiveBackground = () => {
             const dy = n.y - m.y;
             const distSq = dx * dx + dy * dy;
             if (distSq < maxLinkDistSq) {
-              const alpha = (1 - distSq / maxLinkDistSq) * 0.16;
+              const alpha = (1 - distSq / maxLinkDistSq) * 0.18;
               drawCircuitTrace(
                 n.x,
                 n.y,
                 m.x,
                 m.y,
                 `rgba(16, 185, 129, ${alpha})`,
-                `rgba(6, 182, 212, ${alpha * 1.4})`,
+                `rgba(245, 158, 11, ${alpha * 1.4})`,
                 null
               );
             }
@@ -373,15 +373,15 @@ const InteractiveBackground = () => {
             const mdy = mouse.smoothY - n.y;
             const mDistSq = mdx * mdx + mdy * mdy;
             if (mDistSq < maxCursorDistSq) {
-              const alpha = (1 - mDistSq / maxCursorDistSq) * 0.58;
+              const alpha = (1 - mDistSq / maxCursorDistSq) * 0.6;
               const pulseT = (tick * 0.75 + i * 0.15) % 1;
               drawCircuitTrace(
                 n.x,
                 n.y,
                 mouse.smoothX,
                 mouse.smoothY,
-                `rgba(6, 182, 212, ${alpha})`,
-                `rgba(16, 185, 129, ${alpha * 1.3})`,
+                `rgba(16, 185, 129, ${alpha})`,
+                `rgba(245, 158, 11, ${alpha * 1.3})`,
                 pulseT
               );
             }
@@ -393,7 +393,7 @@ const InteractiveBackground = () => {
           ctx.lineWidth = 1.2;
           ctx.strokeRect(n.x - s, n.y - s, s * 2, s * 2);
 
-          ctx.fillStyle = "#fff";
+          ctx.fillStyle = "#F8FAFC";
           ctx.fillRect(n.x - 1.2, n.y - 1.2, 2.4, 2.4);
         }
 
@@ -402,7 +402,7 @@ const InteractiveBackground = () => {
           const cx = mouse.smoothX;
           const cy = mouse.smoothY;
           const r = 14;
-          ctx.strokeStyle = "rgba(16, 185, 129, 0.7)";
+          ctx.strokeStyle = "rgba(16, 185, 129, 0.75)";
           ctx.lineWidth = 1.4;
 
           ctx.beginPath();
@@ -425,7 +425,7 @@ const InteractiveBackground = () => {
 
           ctx.beginPath();
           ctx.arc(cx, cy, 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = "#06b6d4";
+          ctx.fillStyle = "#F59E0B";
           ctx.fill();
         }
       }

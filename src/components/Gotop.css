@@ -1,4 +1,4 @@
-/* Back to Top Floating Button Styling */
+/* Back to Top Floating Button Styling — Obsidian, Emerald & Gold */
 
 .scroll-top-btn {
   position: fixed;
@@ -7,17 +7,17 @@
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(9, 13, 22, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #94a3b8;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #94A3B8;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 9990;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(59, 130, 246, 0.15);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 15px rgba(16, 185, 129, 0.18);
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px) scale(0.9);
@@ -32,11 +32,11 @@
 }
 
 .scroll-top-btn:hover {
-  color: #ffffff;
-  background: rgba(30, 41, 59, 0.95);
-  border-color: rgba(59, 130, 246, 0.5);
+  color: #090D16;
+  background: linear-gradient(135deg, #10B981, #F59E0B);
+  border-color: #10B981;
   transform: translateY(-3px) scale(1.06);
-  box-shadow: 0 12px 25px -4px rgba(59, 130, 246, 0.45), 0 0 20px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 12px 25px -4px rgba(16, 185, 129, 0.5), 0 0 20px rgba(245, 158, 11, 0.35);
 }
 
 .scroll-top-btn i {
@@ -47,7 +47,7 @@
 
 .scroll-top-btn:hover i {
   transform: translateY(-2px);
-  color: #60a5fa;
+  color: #090D16;
 }
 
 @media (max-width: 480px) {

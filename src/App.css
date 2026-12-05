@@ -1,7 +1,6 @@
 /* --------------------------------------------------------------
-   # Premium Portfolio V2 Styling
-   # Focus: Immersive Depth, High Contrast & Animation
-   # Author: Antigravity AI
+   # Premium Portfolio V2 Styling — Obsidian, Emerald & Gold
+   # Palette: #090D16 (Obsidian) • #10B981 (Emerald) • #F59E0B (Gold)
    -------------------------------------------------------------- */
 
 :root {
@@ -66,15 +65,17 @@ h6 {
   justify-content: space-between;
   padding: 0 40px;
   border-radius: 36px;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(9, 13, 22, 0.65);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(16, 185, 129, 0.18);
   transition: var(--transition-smooth);
 }
 
 .header.scrolled {
-  border-color: var(--primary-glow);
-  box-shadow: 0 0 40px rgba(59, 130, 246, 0.2);
+  background: rgba(9, 13, 22, 0.88);
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(16, 185, 129, 0.18);
 }
 
 .navmenu ul {
@@ -92,16 +93,17 @@ h6 {
   transition: var(--transition-smooth);
   padding: 8px 16px;
   border-radius: 20px;
+  text-decoration: none;
 }
 
 .navmenu a:hover,
 .navmenu .active {
   color: var(--text-main);
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(16, 185, 129, 0.15);
 }
 
 /* --------------------------------------------------------------
-   # Hero V2: The Wow Factor
+   # Hero V2: Obsidian, Emerald & Gold
    -------------------------------------------------------------- */
 .hero {
   min-height: 100vh;
@@ -121,27 +123,28 @@ h6 {
 }
 
 .hero .hero-subtitle {
-  font-size: 1.75rem;
+  font-size: 1.45rem;
   color: var(--text-muted);
   margin-bottom: 36px;
   max-width: 600px;
 }
 
 .btn-premium {
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: white;
+  background: linear-gradient(135deg, #10B981 0%, #34D399 48%, #F59E0B 100%);
+  color: #090D16 !important;
   padding: 20px 48px;
   border-radius: 20px;
-  font-weight: 700;
-  font-size: 1.2rem;
+  font-weight: 800;
+  font-size: 1.15rem;
   border: none;
-  box-shadow: 0 15px 35px var(--primary-glow);
+  box-shadow: 0 14px 35px rgba(16, 185, 129, 0.35), 0 6px 20px rgba(245, 158, 11, 0.25);
   transition: var(--transition-smooth);
 }
 
 .btn-premium:hover {
-  transform: translateY(-5px) scale(1.05);
-  box-shadow: 0 20px 50px var(--primary-glow);
+  color: #090D16 !important;
+  transform: translateY(-5px) scale(1.04);
+  box-shadow: 0 20px 48px rgba(16, 185, 129, 0.5), 0 8px 28px rgba(245, 158, 11, 0.4);
 }
 
 /* Social Icon Rings */
@@ -152,17 +155,18 @@ h6 {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--text-main);
   font-size: 1.4rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.22);
   transition: var(--transition-smooth);
 }
 
 .social-links a:hover {
-  background: var(--primary);
-  border-color: var(--primary);
-  box-shadow: 0 0 25px var(--primary-glow);
+  background: linear-gradient(135deg, #10B981, #F59E0B);
+  color: #090D16;
+  border-color: #10B981;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.5);
   transform: translateY(-8px);
 }
 
@@ -176,24 +180,23 @@ h6 {
 
 .glass-v2 p {
   color: var(--text-main);
-  /* High Contrast White Body */
   line-height: 1.8;
-  font-size: 1.1rem;
+  font-size: 1.08rem;
 }
 
 /* Progressive Bars */
 .progress-container {
   height: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 10px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary), var(--accent));
-  box-shadow: 0 0 15px var(--primary-glow);
+  background: linear-gradient(90deg, #10B981, #F59E0B);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.45);
 }
 
 /* Project Hover Mastery */
@@ -203,8 +206,8 @@ h6 {
 }
 
 .project-card:hover {
-  border-color: var(--primary);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  border-color: rgba(16, 185, 129, 0.55) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 25px rgba(16, 185, 129, 0.16);
 }
 
 /* Mobile Toggle */
@@ -245,13 +248,14 @@ h6 {
 }
 
 /* --------------------------------------------------------------
-   # Ecosystem Expertise: Lighting Effects
+   # Ecosystem Expertise: Emerald & Gold Lighting Effects
    -------------------------------------------------------------- */
 .platform-card-v2 {
   position: relative;
-  background: rgba(30, 41, 59, 0.4);
+  background: rgba(17, 24, 39, 0.58);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(16, 185, 129, 0.16);
   border-radius: 32px;
   overflow: hidden;
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -264,8 +268,9 @@ h6 {
   inset: 0;
   background: radial-gradient(
     600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(59, 130, 246, 0.15),
-    transparent 40%
+    rgba(16, 185, 129, 0.18),
+    rgba(245, 158, 11, 0.08) 35%,
+    transparent 55%
   );
   z-index: -1;
   opacity: 0;
@@ -277,9 +282,9 @@ h6 {
 }
 
 .platform-card-v2:hover {
-  border-color: rgba(59, 130, 246, 0.5);
+  border-color: rgba(245, 158, 11, 0.55);
   transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 24px rgba(16, 185, 129, 0.2);
 }
 
 .shine-effect {
@@ -291,7 +296,7 @@ h6 {
   background: linear-gradient(
     to right,
     transparent,
-    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.06),
     transparent
   );
   transform: skewX(-25deg);
@@ -314,12 +319,13 @@ h6 {
 }
 
 .platform-card-v2:hover .icon-box {
-  background: var(--primary) !important;
+  background: linear-gradient(135deg, #10B981, #F59E0B) !important;
+  border-color: #10B981 !important;
   transform: rotate(10deg) scale(1.1);
-  box-shadow: 0 0 30px var(--primary-glow);
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
 }
 
 .platform-card-v2:hover .icon-box i {
-  color: white !important;
-  -webkit-text-fill-color: white !important;
+  color: #090D16 !important;
+  -webkit-text-fill-color: #090D16 !important;
 }

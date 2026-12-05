@@ -48,7 +48,7 @@ const Hero = () => {
               ref={cardRef}
               onMouseMove={handleMouseMove}
               className="hero-visual glass-v2 p-5 text-center floating-element position-relative"
-              style={{ borderRadius: '40px', border: '1px solid rgba(255,255,255,0.2)' }}
+              style={{ borderRadius: '40px', border: '1px solid rgba(16, 185, 129, 0.25)' }}
             >
               <div className="profile-blob-hover-wrap mx-auto mb-4" style={{ width: '300px', height: '300px' }}>
                 <div
@@ -56,11 +56,11 @@ const Hero = () => {
                   style={{
                     width: '300px',
                     height: '300px',
-                    background: 'linear-gradient(135deg, var(--primary), var(--secondary))',
+                    background: 'linear-gradient(135deg, #10B981, #F59E0B)',
                     borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%',
                     animation: 'morph 8s infinite ease-in-out',
                     overflow: 'hidden',
-                    border: '8px solid rgba(255,255,255,0.1)',
+                    border: '8px solid rgba(255, 255, 255, 0.08)',
                     position: 'relative'
                   }}
                 >
@@ -74,7 +74,7 @@ const Hero = () => {
                 </div>
               </div>
               <h3 className="text-white mb-1 hero-name-title">Deepak Aruldoss</h3>
-              <p className="small mb-0 fw-medium hero-role-subtitle" style={{ color: '#cbd5e1' }}>Senior Software Developer</p>
+              <p className="small mb-0 fw-medium hero-role-subtitle" style={{ color: '#CBD5E1' }}>Senior Software Developer</p>
             </div>
           </div>
         </div>
@@ -99,8 +99,8 @@ const Hero = () => {
           inset: 0;
           background: radial-gradient(
             380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-            rgba(59, 130, 246, 0.2),
-            rgba(139, 92, 246, 0.08) 45%,
+            rgba(16, 185, 129, 0.2),
+            rgba(245, 158, 11, 0.09) 45%,
             transparent 75%
           );
           opacity: 0;
@@ -110,8 +110,8 @@ const Hero = () => {
         }
 
         .hero-visual:hover {
-          border-color: rgba(59, 130, 246, 0.5) !important;
-          box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6), 0 0 35px rgba(59, 130, 246, 0.25);
+          border-color: rgba(16, 185, 129, 0.55) !important;
+          box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 35px rgba(16, 185, 129, 0.22);
         }
 
         .hero-visual:hover::before {
@@ -130,15 +130,15 @@ const Hero = () => {
 
         .profile-blob {
           cursor: pointer;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
           transition: border-color 0.8s cubic-bezier(0.22, 1, 0.36, 1),
                       box-shadow 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .hero-visual:hover .profile-blob {
-          border-color: rgba(96, 165, 250, 0.45) !important;
-          box-shadow: 0 0 40px rgba(59, 130, 246, 0.55),
-                      0 0 75px rgba(139, 92, 246, 0.35);
+          border-color: rgba(245, 158, 11, 0.5) !important;
+          box-shadow: 0 0 40px rgba(16, 185, 129, 0.5),
+                      0 0 70px rgba(245, 158, 11, 0.3);
         }
 
         .profile-blob-img {
@@ -148,7 +148,7 @@ const Hero = () => {
 
         .hero-visual:hover .profile-blob-img {
           transform: scale(1.12) rotate(3deg);
-          filter: saturate(1.25) brightness(1.08);
+          filter: saturate(1.2) brightness(1.06);
         }
 
         .blob-shimmer {
@@ -181,11 +181,11 @@ const Hero = () => {
 
         .hero-visual:hover .hero-name-title {
           transform: translateY(-2px);
-          text-shadow: 0 0 16px rgba(59, 130, 246, 0.45);
+          text-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
         }
 
         .hero-visual:hover .hero-role-subtitle {
-          color: #93c5fd !important;
+          color: #FBBF24 !important;
         }
       `}</style>
     </section>
