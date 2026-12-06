@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import TiltCard3D from "./ui/TiltCard3D";
+import { useEngagement } from "../context/EngagementContext";
+import { usePerformance } from "../context/PerformanceContext";
 
 const certifications = [
   {
@@ -58,6 +61,8 @@ const certifications = [
 const Certification = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxCert, setLightboxCert] = useState(null);
+  const { markExplored } = useEngagement();
+  const { playSound } = usePerformance();
   const activeCert = certifications[activeIndex];
 
   useEffect(() => {
@@ -110,7 +115,11 @@ const Certification = () => {
                     <button
                       key={cert.id}
                       type="button"
-                      onClick={() => setActiveIndex(index)}
+                      onClick={() => {
+                        setActiveIndex(index);
+                        playSound("click");
+                        markExplored("career-cert");
+                      }}
                       className={`cert-index-row text-start w-100 border-0 bg-transparent px-3 py-3 position-relative ${
                         isActive ? "is-active" : ""
                       }`}
@@ -184,16 +193,26 @@ const Certification = () => {
 
             {/* Right: Live Credential Spotlight */}
             <div className="col-lg-7">
-              <div
-                className="h-100 d-flex flex-column justify-content-between rounded-4 p-3 p-md-4 position-relative overflow-hidden"
-                style={{
-                  background: "rgba(9, 13, 22, 0.65)",
-                  border: `1px solid ${activeCert.accent}44`
-                }}
+              <TiltCard3D
+                maxTilt={7}
+                scale={1.015}
+                glareColor={`${activeCert.accent}44`}
+                style={{ borderRadius: "16px", height: "100%" }}
               >
                 <div
-                  className="position-relative rounded-3 overflow-hidden d-flex align-items-center justify-content-center p-3 mb-4"
-                  onClick={() => setLightboxCert(activeCert)}
+                  className="h-100 d-flex flex-column justify-content-between rounded-4 p-3 p-md-4 position-relative overflow-hidden"
+                  style={{
+                    background: "rgba(9, 13, 22, 0.65)",
+                    border: `1px solid ${activeCert.accent}44`
+                  }}
+                >
+                  <div
+                    className="position-relative rounded-3 overflow-hidden d-flex align-items-center justify-content-center p-3 mb-4"
+                    onClick={() => {
+                      playSound("click");
+                      markExplored("career-cert");
+                      setLightboxCert(activeCert);
+                    }}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
@@ -288,6 +307,7 @@ const Certification = () => {
                   </p>
                 </div>
               </div>
+              </TiltCard3D>
             </div>
           </div>
         </div>

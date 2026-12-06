@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import TiltCard3D from './ui/TiltCard3D';
 
 const platformsData = [
   {
@@ -54,29 +56,40 @@ const Platforms = () => {
         <div className="row g-4">
           {platformsData.map((platform, idx) => (
             <div key={idx} className="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={idx * 150}>
-              <div 
-                className="platform-card-v2 h-100 p-4 text-center" 
-                onMouseMove={handleMouseMove}
-              >
-                <div className="shine-effect"></div>
+              <TiltCard3D maxTilt={10} scale={1.03} style={{ borderRadius: '28px', height: '100%' }}>
                 <div 
-                  className="icon-box mx-auto mb-3" 
-                  style={{ 
-                    width: '64px', 
-                    height: '64px', 
-                    background: 'rgba(16, 185, 129, 0.1)',
-                    borderRadius: '18px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    border: '1px solid rgba(16, 185, 129, 0.25)'
-                  }}
+                  className="platform-card-v2 h-100 p-4 text-center d-flex flex-column justify-content-between" 
+                  onMouseMove={handleMouseMove}
                 >
-                  <i className={`${platform.icon} text-gradient fs-2`}></i>
+                  <div>
+                    <div className="shine-effect"></div>
+                    <div 
+                      className="icon-box mx-auto mb-3" 
+                      style={{ 
+                        width: '64px', 
+                        height: '64px', 
+                        background: 'rgba(16, 185, 129, 0.1)',
+                        borderRadius: '18px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        border: '1px solid rgba(16, 185, 129, 0.25)'
+                      }}
+                    >
+                      <i className={`${platform.icon} text-gradient fs-2`}></i>
+                    </div>
+                    <h3 className="text-white mb-2 fw-bold" style={{ fontSize: '1.35rem' }}>{platform.title}</h3>
+                    <p className="text-white small mb-3" style={{ lineHeight: '1.6', opacity: 0.88 }}>{platform.description}</p>
+                  </div>
+                  <Link
+                    to="/projects"
+                    className="small fw-semibold text-decoration-none d-inline-flex align-items-center justify-content-center gap-1"
+                    style={{ color: '#34D399' }}
+                  >
+                    Explore Work <i className="bi bi-arrow-right"></i>
+                  </Link>
                 </div>
-                <h3 className="text-white mb-2 fw-bold" style={{ fontSize: '1.35rem' }}>{platform.title}</h3>
-                <p className="text-white small mb-0" style={{ lineHeight: '1.6', opacity: 0.88 }}>{platform.description}</p>
-              </div>
+              </TiltCard3D>
             </div>
           ))}
         </div>

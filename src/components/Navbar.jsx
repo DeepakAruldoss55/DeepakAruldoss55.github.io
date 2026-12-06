@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useEngagement } from "../context/EngagementContext";
 
 const Navbar = () => {
   const location = useLocation();
@@ -7,6 +8,7 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
   const headerRef = useRef(null);
+  const { setActiveSection: setGlobalSection } = useEngagement();
 
   const navItems = [
     { id: "hero", label: "Home", href: "#hero" },
@@ -45,6 +47,7 @@ const Navbar = () => {
         }
       }
       setActiveSection(current);
+      setGlobalSection(current);
     };
 
     handleScroll();
@@ -54,7 +57,7 @@ const Navbar = () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
     };
-  }, [location.pathname]);
+  }, [location.pathname, setGlobalSection]);
 
   useEffect(() => {
     setIsMobileNavVisible(false);

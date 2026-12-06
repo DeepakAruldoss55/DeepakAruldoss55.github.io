@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import AOS from "aos";
+import { useEngagement } from "../context/EngagementContext";
+import TiltCard3D from "./ui/TiltCard3D";
 
 const skillData = [
   {
@@ -53,6 +55,7 @@ const skillData = [
 const Skills = () => {
   const skillsRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
+  const { markExplored } = useEngagement();
 
   useEffect(() => {
     AOS.init({ duration: 1200, easing: "ease-out-back", once: true });
@@ -78,67 +81,84 @@ const Skills = () => {
         <div className="skills-single-row-grid">
           {skillData.map((group, idx) => (
             <div key={idx} data-aos="fade-up" data-aos-delay={idx * 100}>
-              <div
-                className="skill-group glass-v2 h-100 d-flex flex-column justify-content-between"
-                style={{
-                  padding: '24px 20px',
-                  borderRadius: '28px',
-                  border: group.badge
-                    ? '1px solid rgba(245, 158, 11, 0.42)'
-                    : '1px solid rgba(16, 185, 129, 0.18)'
-                }}
-              >
-                <div className="d-flex align-items-start justify-content-between gap-2 mb-3" style={{ minHeight: '3.1rem' }}>
-                  <h4 className="mb-0 text-gradient" style={{ fontSize: '1.15rem', lineHeight: 1.25 }}>{group.category}</h4>
-                  {group.badge && (
-                    <span
-                      className="badge rounded-pill px-2 py-1 flex-shrink-0 mt-1"
-                      style={{
-                        background: 'rgba(245, 158, 11, 0.16)',
-                        color: '#FBBF24',
-                        border: '1px solid rgba(245, 158, 11, 0.45)',
-                        fontSize: '0.6rem',
-                        letterSpacing: '0.6px'
-                      }}
-                    >
-                      <i className="bi bi-patch-check-fill me-1"></i>{group.badge}
-                    </span>
-                  )}
-                </div>
+              <TiltCard3D maxTilt={8} scale={1.02} style={{ borderRadius: '28px', height: '100%' }}>
+                <div
+                  className="skill-group glass-v2 h-100 d-flex flex-column justify-content-between"
+                  onClick={() => markExplored("skills-galaxy")}
+                  style={{
+                    padding: '24px 20px',
+                    borderRadius: '28px',
+                    border: group.badge
+                      ? '1px solid rgba(245, 158, 11, 0.42)'
+                      : '1px solid rgba(16, 185, 129, 0.18)'
+                  }}
+                >
+                  <div className="d-flex align-items-start justify-content-between gap-2 mb-3" style={{ minHeight: '3.1rem' }}>
+                    <h4 className="mb-0 text-gradient" style={{ fontSize: '1.15rem', lineHeight: 1.25 }}>{group.category}</h4>
+                    {group.badge && (
+                      <span
+                        className="badge rounded-pill px-2 py-1 flex-shrink-0 mt-1"
+                        style={{
+                          background: 'rgba(245, 158, 11, 0.16)',
+                          color: '#FBBF24',
+                          border: '1px solid rgba(245, 158, 11, 0.45)',
+                          fontSize: '0.6rem',
+                          letterSpacing: '0.6px'
+                        }}
+                      >
+                        <i className="bi bi-patch-check-fill me-1"></i>{group.badge}
+                      </span>
+                    )}
+                  </div>
 
-                <div className="d-flex flex-column gap-3">
-                  {group.skills.map((skill, sIdx) => (
-                    <div key={sIdx} className="skill-item" data-aos="fade-left" data-aos-delay={idx * 120 + sIdx * 70}>
-                      <div className="skill-header d-flex justify-content-between align-items-end mb-2 gap-2" style={{ minHeight: '2rem' }}>
-                        <span className="fw-bold text-white text-uppercase" style={{ fontSize: '0.72rem', letterSpacing: '0.5px', lineHeight: 1.3 }}>
-                          {skill.name}
-                        </span>
-                        <span
-                          className="fw-bold flex-shrink-0"
+                  <div className="d-flex flex-column gap-3">
+                    {group.skills.map((skill, sIdx) => (
+                      <div key={sIdx} className="skill-item" data-aos="fade-left" data-aos-delay={idx * 120 + sIdx * 70}>
+                        <div className="skill-header d-flex justify-content-between align-items-end mb-2 gap-2" style={{ minHeight: '2rem' }}>
+                          <span className="fw-bold text-white text-uppercase" style={{ fontSize: '0.72rem', letterSpacing: '0.5px', lineHeight: 1.3 }}>
+                            {skill.name}
+                          </span>
+                          <span
+                            className="fw-bold flex-shrink-0"
+                            style={{
+                              fontSize: '0.8rem',
+                              color: skill.level === 100 ? '#34D399' : '#FBBF24'
+                            }}
+                          >
+                            {skill.level}%
+                          </span>
+                        </div>
+                        <div
+                          className="progress"
                           style={{
-                            fontSize: '0.8rem',
-                            color: skill.level === 100 ? '#34D399' : '#FBBF24',
-                            textShadow: skill.level === 100
-                              ? '0 0 10px rgba(16, 185, 129, 0.4)'
-                              : '0 0 10px rgba(245, 158, 11, 0.3)'
+                            height: '7px',
+                            background: 'rgba(255, 255, 255, 0.08)',
+                            borderRadius: '10px',
+                            overflow: 'hidden'
                           }}
                         >
-                          {skill.level}%
-                        </span>
+                          <div
+                            className="progress-bar"
+                            role="progressbar"
+                            style={{
+                              width: isVisible ? `${skill.level}%` : '0%',
+                              background: skill.level === 100
+                                ? 'linear-gradient(90deg, #10B981, #34D399)'
+                                : 'linear-gradient(90deg, #10B981, #F59E0B)',
+                              borderRadius: '10px',
+                              transition: 'width 1.4s cubic-bezier(0.22, 1, 0.36, 1)',
+                              boxShadow: '0 0 12px rgba(16, 185, 129, 0.5)'
+                            }}
+                            aria-valuenow={skill.level}
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                          />
+                        </div>
                       </div>
-                      <div className="progress-container" style={{ height: '10px' }}>
-                        <div
-                          className="progress-bar"
-                          style={{
-                            width: isVisible ? `${skill.level}%` : '0%',
-                            transition: 'width 2s cubic-bezier(0.25, 1, 0.5, 1)'
-                          }}
-                        ></div>
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </TiltCard3D>
             </div>
           ))}
         </div>
@@ -151,9 +171,9 @@ const Skills = () => {
           gap: 18px;
           align-items: stretch;
         }
-        @media (max-width: 1199px) {
+        @media (max-width: 1200px) {
           .skills-single-row-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
           }
         }
         @media (max-width: 767px) {

@@ -1,7 +1,10 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "aos/dist/aos.css";
 import AOS from "aos";
+import TiltCard3D from "./ui/TiltCard3D";
+import { useEngagement } from "../context/EngagementContext";
+import { usePerformance } from "../context/PerformanceContext";
 
 const projects = [
   {
@@ -241,15 +244,56 @@ const projects = [
 ];
 
 const Projects = () => {
+  const [filter, setFilter] = useState("All");
+  const { markExplored } = useEngagement();
+  const { playSound } = usePerformance();
+
   useEffect(() => {
     AOS.init({ duration: 1200, easing: "ease-out-back", once: true });
-  }, []);
+    markExplored("projects");
+  }, [markExplored]);
+
+  const filterOptions = ["All", "Node.js", "Shopware 6", "Shopware 5", "Odoo", "Enterprise"];
+
+  const filteredProjects = projects.filter((p) => {
+    if (filter === "All") return true;
+    if (filter === "Enterprise") {
+      return /ERP|Laravel|Zend|CRM/i.test(`${p.platform} ${p.domain}`);
+    }
+    return p.platform.toLowerCase().includes(filter.toLowerCase());
+  });
 
   return (
     <section id="projects" className="section" style={{ paddingTop: "130px" }}>
       <div className="container section-title" data-aos="fade-up">
         <h2 className="text-gradient fw-900" style={{ fontSize: '3.5rem' }}>Portfolio Case Studies</h2>
         <p className="section-subtitle">Showcasing engineered solutions across e-commerce, ERP, and API-driven architectures.</p>
+
+        <div className="d-flex flex-wrap justify-content-center gap-2 mt-4">
+          {filterOptions.map((opt) => {
+            const active = filter === opt;
+            return (
+              <button
+                key={opt}
+                type="button"
+                onClick={() => {
+                  playSound("click");
+                  setFilter(opt);
+                }}
+                className="btn btn-sm px-3 py-2 fw-semibold"
+                style={{
+                  borderRadius: "999px",
+                  background: active ? "linear-gradient(135deg, #10B981, #059669)" : "rgba(17, 24, 39, 0.72)",
+                  color: active ? "#090D16" : "#CBD5E1",
+                  border: active ? "1px solid #34D399" : "1px solid rgba(16, 185, 129, 0.25)",
+                  transition: "all 0.25s ease"
+                }}
+              >
+                {opt}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="container">
@@ -335,9 +379,10 @@ const Projects = () => {
         </div>
 
         <div className="row g-4">
-          {projects.map((project, index) => (
+          {filteredProjects.map((project, index) => (
             <div key={index} className="col-lg-6 col-xl-4">
-              <div className="project-card glass-v2 h-100 p-5 d-flex flex-column" data-aos="zoom-in-up" data-aos-delay={index * 150} style={{ border: '1px solid rgba(16, 185, 129, 0.16)' }}>
+              <TiltCard3D maxTilt={8} scale={1.02} style={{ borderRadius: '28px', height: '100%' }}>
+                <div className="project-card glass-v2 h-100 p-5 d-flex flex-column" data-aos="zoom-in-up" data-aos-delay={(index % 3) * 100} style={{ border: '1px solid rgba(16, 185, 129, 0.16)' }}>
                 <div className="info-badges d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
                   <span className="badge px-3 py-2" style={{ border: '1px solid rgba(16, 185, 129, 0.35)', background: 'rgba(16, 185, 129, 0.12)', color: '#34D399' }}>
                     {project.platform}
@@ -392,7 +437,8 @@ const Projects = () => {
                     </a>
                   </div>
                 )}
-              </div>
+                </div>
+              </TiltCard3D>
             </div>
           ))}
         </div>

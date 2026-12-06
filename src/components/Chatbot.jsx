@@ -1,5 +1,16 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
+import { useNavigate } from "react-router-dom";
+import { usePerformance } from "../context/PerformanceContext";
+import { useEngagement } from "../context/EngagementContext";
 import "./Chatbot.css";
+
+const SaraOrb3D = lazy(() => import("./three/SaraOrb3D"));
+
+const SECTION_NUDGES = {
+  skills: "Curious how Deepak combines Node.js, Shopware 6 & RAG?",
+  resume: "Ask me for a 15-second summary of Deepak's 8.3-year career!",
+  platforms: "Need an E-commerce, ERP, or AI solution? Ask me!"
+};
 
 const DEFAULT_RAG_API_URL = "https://8001-agraczlsmaovqae4dltfgt2nte.instabox.tech";
 
@@ -572,13 +583,27 @@ const INITIAL_MESSAGE = {
 };
 
 const Chatbot = () => {
+  const navigate = useNavigate();
+  const { is3DEnabled, playSound } = usePerformance();
+  const { activeSection, markExplored, saraRequest } = useEngagement();
   const [isOpen, setIsOpen] = useState(false);
+  const [nudgeDismissed, setNudgeDismissed] = useState(false);
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
   const chatWindowRef = useRef(null);
   const inputRef = useRef(null);
+
+  // Listen for external "Ask Sara" triggers from Command Palette / HUD
+  useEffect(() => {
+    if (saraRequest && saraRequest.prompt) {
+      setIsOpen(true);
+      markExplored("sara-ai");
+      handleSend(saraRequest.prompt);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [saraRequest]);
 
   // Auto-scroll to bottom of chat
   useEffect(() => {
@@ -637,6 +662,7 @@ const Chatbot = () => {
   const handleSend = async (queryText) => {
     const textToSend = queryText || input;
     if (!textToSend.trim() || isLoading) return;
+    markExplored("sara-ai");
 
     const userMessage = { role: "user", content: textToSend };
     const newMessages = [...messages, userMessage];
@@ -837,17 +863,80 @@ const Chatbot = () => {
     });
   };
 
+  const activeNudge = !isOpen && !nudgeDismissed ? SECTION_NUDGES[activeSection] : null;
+
   return (
     <div className="chatbot-wrapper">
+      {/* Section-Aware Proactive Nudge Bubble */}
+      {activeNudge && (
+        <div
+          style={{
+            position: "absolute",
+            bottom: "74px",
+            right: "0",
+            width: "245px",
+            padding: "10px 14px",
+            borderRadius: "16px",
+            background: "rgba(9, 13, 22, 0.92)",
+            backdropFilter: "blur(14px)",
+            border: "1px solid rgba(16, 185, 129, 0.45)",
+            boxShadow: "0 12px 30px rgba(0, 0, 0, 0.55)",
+            color: "#E2E8F0",
+            fontSize: "0.78rem",
+            lineHeight: 1.45,
+            cursor: "pointer"
+          }}
+          onClick={() => {
+            playSound("click");
+            setIsOpen(true);
+            setNudgeDismissed(true);
+            markExplored("sara-ai");
+          }}
+        >
+          <div className="d-flex justify-content-between align-items-start gap-2">
+            <span>
+              <strong style={{ color: "#34D399" }}>Sara AI:</strong> {activeNudge}
+            </span>
+            <button
+              type="button"
+              aria-label="Dismiss tip"
+              onClick={(e) => {
+                e.stopPropagation();
+                setNudgeDismissed(true);
+              }}
+              style={{
+                background: "transparent",
+                border: "none",
+                color: "#64748B",
+                padding: 0,
+                lineHeight: 1
+              }}
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Floating Launcher Button */}
       <button
         className="chatbot-launcher"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => {
+          playSound("click");
+          setIsOpen(!isOpen);
+          if (!isOpen) markExplored("sara-ai");
+        }}
         title={isOpen ? "Close Sara" : "Chat with Sara (AI Assistant)"}
         aria-label="Open Sara AI Assistant"
       >
         <span className="launcher-badge">Sara</span>
-        <i className={isOpen ? "bi bi-x-lg" : "bi bi-chat-dots-fill"}></i>
+        {!isOpen && is3DEnabled ? (
+          <Suspense fallback={<i className="bi bi-chat-dots-fill"></i>}>
+            <SaraOrb3D isActive={isLoading} />
+          </Suspense>
+        ) : (
+          <i className={isOpen ? "bi bi-x-lg" : "bi bi-chat-dots-fill"}></i>
+        )}
       </button>
 
       {/* Chat Window */}
@@ -857,14 +946,14 @@ const Chatbot = () => {
           <div className="chatbot-header">
             <div className="header-info">
               <div className="avatar-wrapper">
-                <i className="bi bi-chat-dots-fill"></i>
+                <i className="bi bi-robot"></i>
                 <span className="status-dot"></span>
               </div>
               <div className="header-text">
-                <h4>Sara</h4>
+                <h4>Sara AI</h4>
                 <span className="ai-tag">
                   <i className="bi bi-circle-fill text-success" style={{ fontSize: "6px", marginRight: "4px" }}></i>
-                  AI Companion • Ready to chat
+                  Autonomous RAG Agent • Online
                 </span>
               </div>
             </div>
@@ -907,6 +996,40 @@ const Chatbot = () => {
               </div>
             )}
             <div ref={messagesEndRef} />
+          </div>
+
+          {/* Quick Spatial Navigation & Prompt Chips */}
+          <div
+            className="d-flex flex-wrap gap-1 px-3 py-2"
+            style={{ borderTop: "1px solid rgba(255,255,255,0.06)", background: "rgba(9, 13, 22, 0.5)" }}
+          >
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => handleSend("Summarize Deepak's 8.3 years of experience")}
+              style={{ fontSize: "0.7rem", borderRadius: "999px", padding: "3px 9px", background: "rgba(16, 185, 129, 0.14)", border: "1px solid rgba(16, 185, 129, 0.35)", color: "#34D399" }}
+            >
+              8.3y Summary
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => {
+                setIsOpen(false);
+                navigate("/deep-shop");
+              }}
+              style={{ fontSize: "0.7rem", borderRadius: "999px", padding: "3px 9px", background: "rgba(245, 158, 11, 0.14)", border: "1px solid rgba(245, 158, 11, 0.35)", color: "#FBBF24" }}
+            >
+              Tour DeepShop AI →
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => handleSend("How can I contact Deepak?")}
+              style={{ fontSize: "0.7rem", borderRadius: "999px", padding: "3px 9px", background: "rgba(255, 255, 255, 0.06)", border: "1px solid rgba(255, 255, 255, 0.16)", color: "#CBD5E1" }}
+            >
+              Contact Info
+            </button>
           </div>
 
           {/* Input Bar */}

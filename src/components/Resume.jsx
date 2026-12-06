@@ -1,8 +1,12 @@
 import React, { useEffect } from 'react';
 import "aos/dist/aos.css";
 import AOS from "aos";
+import TiltCard3D from './ui/TiltCard3D';
+import { useEngagement } from '../context/EngagementContext';
 
 const Resume = () => {
+  const { markExplored } = useEngagement();
+
   useEffect(() => {
     AOS.init({ duration: 1200, easing: "ease-out-back", once: true });
   }, []);
@@ -112,13 +116,18 @@ const Resume = () => {
                 { title: "10th Grade (SSLC)", date: "Completed in 2012", desc: "General Academic", inst: "Government Higher Secondary School, Peralam" }
               ].map((item, i) => (
                 <div key={i} className="col-md-4" data-aos="zoom-in-up" data-aos-delay={i * 100}>
-                  <div className="education-card-v3 glass-v2 p-4 h-100 text-center">
-                    <div className="edu-icon mb-3"><i className="bi bi-book text-primary fs-3"></i></div>
-                    <h5 className="text-white fw-bold mb-2">{item.title}</h5>
-                    <p className="small fw-bold mb-3" style={{ color: '#FBBF24' }}>{item.date}</p>
-                    <p className="x-small mb-1" style={{ color: '#E2E8F0' }}>{item.desc}</p>
-                    <p className="text-white-50 xx-small mb-0"><em>{item.inst}</em></p>
-                  </div>
+                  <TiltCard3D maxTilt={10} scale={1.03} style={{ borderRadius: '24px', height: '100%' }}>
+                    <div
+                      className="education-card-v3 glass-v2 p-4 h-100 text-center"
+                      onClick={() => markExplored("career-cert")}
+                    >
+                      <div className="edu-icon mb-3"><i className="bi bi-book text-primary fs-3"></i></div>
+                      <h5 className="text-white fw-bold mb-2">{item.title}</h5>
+                      <p className="small fw-bold mb-3" style={{ color: '#FBBF24' }}>{item.date}</p>
+                      <p className="x-small mb-1" style={{ color: '#E2E8F0' }}>{item.desc}</p>
+                      <p className="text-white-50 xx-small mb-0"><em>{item.inst}</em></p>
+                    </div>
+                  </TiltCard3D>
                 </div>
               ))}
             </div>
