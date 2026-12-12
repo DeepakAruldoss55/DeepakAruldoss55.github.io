@@ -1,21 +1,13 @@
 import React, { useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
 
 /**
- * Route-aware interactive canvas background with mobile GPU/CPU optimization:
- * - "/"         : Rotating Hexagonal Prism Constellation with Magnetic Cursor Laser Tethers
- * - "/projects" : Architectural PCB Circuit-Trace Network with Stepped 90°/45° Cursor Locks
- * - "/deep-shop": Handled by DeepShop.jsx's dedicated AI Synaptic Neural Mesh
+ * Interactive canvas background with mobile GPU/CPU optimization:
+ * Unified Hexagonal Prism Constellation with Magnetic Cursor Laser Tethers across all routes.
  */
 const InteractiveBackground = () => {
-  const { pathname } = useLocation();
   const canvasRef = useRef(null);
 
-  const isDeepShop = pathname === "/deep-shop" || pathname === "/deepshop";
-
   useEffect(() => {
-    if (isDeepShop) return undefined;
-
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
     const ctx = canvas.getContext("2d", { alpha: true });
@@ -117,7 +109,7 @@ const InteractiveBackground = () => {
     window.addEventListener("touchend", handleTouchEnd, { passive: true });
     window.addEventListener("click", handleClick, { passive: true });
 
-    const mode = pathname === "/projects" ? "projects-circuit" : "home-constellation";
+    const mode = "home-constellation";
 
     // Helper: draw regular polygon (hexagon / diamond)
     const drawPolygon = (cx, cy, radius, sides, rotation) => {
@@ -445,9 +437,7 @@ const InteractiveBackground = () => {
       window.removeEventListener("touchend", handleTouchEnd);
       window.removeEventListener("click", handleClick);
     };
-  }, [pathname, isDeepShop]);
-
-  if (isDeepShop) return null;
+  }, []);
 
   return (
     <canvas

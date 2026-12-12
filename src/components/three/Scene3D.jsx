@@ -1,11 +1,9 @@
 import React, { useEffect, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useLocation } from "react-router-dom";
 import * as THREE from "three";
 import { usePerformance } from "../../context/PerformanceContext";
 import { useEngagement } from "../../context/EngagementContext";
 import ConstellationWorld from "./ConstellationWorld";
-import CircuitWorld from "./CircuitWorld";
 
 class WebGLErrorBoundary extends React.Component {
   constructor(props) {
@@ -76,14 +74,10 @@ const CameraRig = () => {
 };
 
 const Scene3D = () => {
-  const { pathname } = useLocation();
   const { is3DEnabled, tier, wireframeMode } = usePerformance();
   const { burstSignal } = useEngagement();
 
   if (!is3DEnabled) return null;
-
-  const isProjects = pathname === "/projects";
-  const isDeepShop = pathname === "/deep-shop" || pathname === "/deepshop";
 
   return (
     <WebGLErrorBoundary>
@@ -110,11 +104,7 @@ const Scene3D = () => {
 
           <CameraRig />
 
-          {isProjects || isDeepShop ? (
-            <CircuitWorld tier={tier} wireframe={wireframeMode} isDeepShop={isDeepShop} />
-          ) : (
-            <ConstellationWorld tier={tier} wireframe={wireframeMode} burstSignal={burstSignal} />
-          )}
+          <ConstellationWorld tier={tier} wireframe={wireframeMode} burstSignal={burstSignal} />
         </Canvas>
       </div>
     </WebGLErrorBoundary>
