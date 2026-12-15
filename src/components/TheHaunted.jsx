@@ -5,7 +5,7 @@ import AOS from "aos";
 import { useEngagement } from "../context/EngagementContext";
 
 const LIVE_GAME_URL = "https://the-haunted-game.github.io/";
-const PROMO_BANNER_PATH = "/static/media/img/hunter_game/Haunted_Hospital_Game_Promo.png";
+const PROMO_BANNER_PATH = "/static/media/img/hunter_game/Haunted_Hospital_Game_Promo.webp";
 
 const TECH_TAGS = [
   "React 18",
@@ -599,6 +599,66 @@ const TheHaunted = () => {
           </div>
         </div>
 
+        {/* Compact Project Timeline Card (Near Hero) */}
+        <div
+          className="glass-v2 p-3 p-md-4 rounded-4 mb-5"
+          data-aos="fade-up"
+          style={{
+            border: "1px solid rgba(16, 185, 129, 0.24)",
+            background: "rgba(9, 13, 22, 0.82)"
+          }}
+        >
+          <div className="row g-3 align-items-center">
+            <div className="col-md-4">
+              <div className="d-flex align-items-center gap-3">
+                <div
+                  className="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                  style={{
+                    width: "42px",
+                    height: "42px",
+                    background: "rgba(220, 38, 38, 0.16)",
+                    border: "1px solid rgba(220, 38, 38, 0.38)",
+                    color: "#FCA5A5"
+                  }}
+                >
+                  <i className="bi bi-clock-history fs-5"></i>
+                </div>
+                <div>
+                  <div
+                    className="text-uppercase fw-bold"
+                    style={{ color: "#94A3B8", fontSize: "0.7rem", letterSpacing: "0.8px" }}
+                  >
+                    Total Duration
+                  </div>
+                  <div className="text-white fw-bold">1 Month (Development + Testing)</div>
+                </div>
+              </div>
+            </div>
+            <div className="col-md-4 border-md-start border-white border-opacity-10">
+              <div className="ps-md-3">
+                <div
+                  className="text-uppercase fw-bold"
+                  style={{ color: "#34D399", fontSize: "0.7rem", letterSpacing: "0.8px" }}
+                >
+                  Development
+                </div>
+                <div className="text-white-50 small">Part of the one-month project timeline.</div>
+              </div>
+            </div>
+            <div className="col-md-4 border-md-start border-white border-opacity-10">
+              <div className="ps-md-3">
+                <div
+                  className="text-uppercase fw-bold"
+                  style={{ color: "#FBBF24", fontSize: "0.7rem", letterSpacing: "0.8px" }}
+                >
+                  Testing
+                </div>
+                <div className="text-white-50 small">Included within the same one-month timeline.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* ================================================================ */}
         {/* SECTION 2 – PROJECT OVERVIEW                                     */}
         {/* ================================================================ */}
@@ -640,7 +700,9 @@ const TheHaunted = () => {
                   Players explore 13 interconnected rooms along a continuous spatial layout—reading
                   patient dossiers, interpreting mirrored etchings, restoring basement circuits,
                   surviving a scripted CRT television broadcast, and descending in a sealed elevator
-                  to subterranean Floor -13.
+                  to subterranean Floor -13. The entire project was completed in a{" "}
+                  <strong className="text-white">total duration of 1 month</strong>, encompassing
+                  both development and testing within the same one-month timeline.
                 </p>
               </div>
               <div className="col-lg-5">
@@ -1032,6 +1094,30 @@ const TheHaunted = () => {
                   </div>
                 </div>
               ))}
+              <div className="col-12">
+                <div
+                  className="p-3 rounded-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2"
+                  style={{
+                    background: "rgba(9, 13, 22, 0.72)",
+                    border: "1px solid rgba(220, 38, 38, 0.28)"
+                  }}
+                >
+                  <div>
+                    <div
+                      className="text-uppercase fw-bold mb-1"
+                      style={{ color: "#FCA5A5", fontSize: "0.72rem", letterSpacing: "0.8px" }}
+                    >
+                      Total Duration (Development + Testing)
+                    </div>
+                    <div className="text-white fw-semibold">
+                      1 Month (Development + Testing Combined)
+                    </div>
+                  </div>
+                  <div className="text-white-50 small">
+                    Both development and testing were completed within the same one-month timeline.
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* Clean Closing Summary & Creator Credit */}
