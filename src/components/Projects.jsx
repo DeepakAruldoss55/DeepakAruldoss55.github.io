@@ -297,6 +297,95 @@ const Projects = () => {
       </div>
 
       <div className="container">
+        {/* Featured 3D Game Showcase: THE HAUNTED */}
+        <div
+          className="glass-v2 p-4 p-lg-5 mb-5 rounded-5 position-relative overflow-hidden"
+          data-aos="fade-up"
+          style={{
+            border: "1px solid rgba(220, 38, 38, 0.42)",
+            background: "radial-gradient(circle at 85% 20%, rgba(185, 28, 28, 0.2), rgba(16, 185, 129, 0.08) 45%, rgba(9, 13, 22, 0.94) 78%)",
+            boxShadow: "0 20px 50px -15px rgba(0, 0, 0, 0.8), 0 0 32px rgba(220, 38, 38, 0.12)"
+          }}
+        >
+          <div className="row align-items-center g-4">
+            <div className="col-lg-7">
+              <div className="d-flex flex-wrap gap-2 mb-3">
+                <span className="badge rounded-pill px-3 py-2" style={{ background: "rgba(220, 38, 38, 0.18)", color: "#FCA5A5", border: "1px solid rgba(220, 38, 38, 0.48)" }}>
+                  <i className="bi bi-controller me-1"></i> Featured 3D Game Development
+                </span>
+                <span className="badge rounded-pill px-3 py-2" style={{ background: "rgba(16, 185, 129, 0.14)", color: "#34D399", border: "1px solid rgba(16, 185, 129, 0.35)" }}>
+                  Interactive Web Experience • 13 Rooms
+                </span>
+              </div>
+              <h3 className="text-white fw-bold mb-1" style={{ fontSize: "clamp(1.85rem, 3vw, 2.6rem)", letterSpacing: "-0.02em" }}>
+                THE HAUNTED
+              </h3>
+              <p className="fw-semibold mb-3" style={{ color: "#F87171", fontSize: "1.05rem", letterSpacing: "0.04em" }}>
+                3D Horror Exploration Game
+              </p>
+              <p className="text-white-50 mb-4" style={{ fontSize: "1.02rem", lineHeight: 1.75 }}>
+                An immersive 3D psychological horror exploration game set inside an abandoned hospital. Explore 13 mysterious rooms, investigate hidden clues, solve puzzles and uncover the secrets buried within the hospital.
+              </p>
+              <div className="d-flex flex-wrap gap-2 mb-4">
+                {["React 18", "TypeScript", "Vite", "Three.js", "React Three Fiber", "Zustand", "Tailwind CSS", "Howler.js"].map((tech) => (
+                  <span
+                    key={tech}
+                    className="badge rounded-pill px-3 py-2 fw-medium"
+                    style={{
+                      background: "rgba(15, 23, 42, 0.85)",
+                      color: "#E2E8F0",
+                      border: "1px solid rgba(148, 163, 184, 0.25)",
+                      fontSize: "0.78rem"
+                    }}
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div className="d-flex flex-wrap gap-3">
+                <a
+                  href="https://the-haunted-game.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn px-4 py-3 rounded-4 fw-bold d-inline-flex align-items-center gap-2 text-white"
+                  style={{
+                    background: "linear-gradient(135deg, #DC2626, #991B1B)",
+                    border: "1px solid rgba(248, 113, 113, 0.5)",
+                    boxShadow: "0 10px 25px -5px rgba(220, 38, 38, 0.45)"
+                  }}
+                >
+                  <i className="bi bi-play-fill fs-5"></i> Live Game <i className="bi bi-box-arrow-up-right ms-1" style={{ fontSize: "0.75rem" }}></i>
+                </a>
+                <Link
+                  to="/projects/the-haunted"
+                  className="btn glass-v2 text-white px-4 py-3 rounded-4 fw-bold d-inline-flex align-items-center gap-2"
+                  style={{ border: "1px solid rgba(16, 185, 129, 0.45)", background: "rgba(16, 185, 129, 0.14)" }}
+                >
+                  <i className="bi bi-journal-code fs-5 text-primary"></i> View Case Study
+                </Link>
+              </div>
+            </div>
+            <div className="col-lg-5">
+              <Link
+                to="/projects/the-haunted"
+                className="d-block text-decoration-none position-relative rounded-4 overflow-hidden"
+                style={{
+                  border: "1px solid rgba(220, 38, 38, 0.4)",
+                  boxShadow: "0 18px 40px -12px rgba(0, 0, 0, 0.85)"
+                }}
+              >
+                <img
+                  src={`${process.env.PUBLIC_URL}/static/media/img/hunter_game/Haunted_Hospital_Game_Promo.png`}
+                  alt="THE HAUNTED — 3D Horror Exploration Game Promotional Banner"
+                  loading="lazy"
+                  className="img-fluid w-100"
+                  style={{ objectFit: "cover", display: "block" }}
+                />
+              </Link>
+            </div>
+          </div>
+        </div>
+
         {/* Featured Flagship DeepShop AI Banner */}
         <div
           className="glass-v2 p-4 p-lg-5 mb-5 rounded-5 position-relative overflow-hidden"
