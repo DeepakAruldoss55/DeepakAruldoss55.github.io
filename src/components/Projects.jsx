@@ -375,7 +375,7 @@ const Projects = () => {
                 }}
               >
                 <img
-                  src={`${process.env.PUBLIC_URL}/static/media/img/hunter_game/Haunted_Hospital_Game_Promo.png`}
+                  src={`${process.env.PUBLIC_URL}/static/media/img/hunter_game/Haunted_Hospital_Game_Promo.webp`}
                   alt="THE HAUNTED — 3D Horror Exploration Game Promotional Banner"
                   loading="lazy"
                   className="img-fluid w-100"
